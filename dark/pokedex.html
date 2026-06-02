@@ -290,6 +290,10 @@ let POKEMON = [];
 let PAGE_SIZE = 60;
 let page = 0;
 let currentList = [];
+const SEARCH_ALIASES = {
+  '达摩': ['火红不倒翁', 'darumaka'],
+  '达摩娃娃': ['火红不倒翁', 'darumaka'],
+};
 
 const TYPES_CN = {
   Normal:'一般', Fire:'火', Water:'水', Electric:'电', Grass:'草',
@@ -384,9 +388,14 @@ function doSearch() {
     renderList(POKEMON);
     return;
   }
+  const aliasTerms = SEARCH_ALIASES[q] || [];
   const filtered = POKEMON.filter(p =>
     (p.name.chinese || '').toLowerCase().includes(q) ||
-    p.name.english.toLowerCase().includes(q)
+    p.name.english.toLowerCase().includes(q) ||
+    aliasTerms.some(term =>
+      (p.name.chinese || '').toLowerCase().includes(term) ||
+      p.name.english.toLowerCase().includes(term)
+    )
   );
   renderList(filtered);
 }
@@ -397,7 +406,9 @@ document.getElementById('search').addEventListener('keydown', e => {
 });
 
 // Load pokedex data
-const CACHE_KEY = 'pokedex_v1';
+// Bump this version whenever pokedex_full.json content changes.
+const POKEDEX_CACHE_VERSION = 'v2';
+const CACHE_KEY = `pokedex_${POKEDEX_CACHE_VERSION}`;
 const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 function loadPokemon(cb) {
