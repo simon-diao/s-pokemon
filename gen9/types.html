@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>宝可梦属性相性表 · 第九世代</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f0a1e;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px 90px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 6px 0 10px;
+  letter-spacing: 0.12em;
+  background: linear-gradient(90deg, #22c55e, #16a34a, #0ea5e9, #22c55e);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleFlash 2.5s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.5));
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  justify-content: center;
+}
+h1 small {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: rgba(134, 239, 172, 0.75);
+}
+@keyframes titleFlash {
+  0% { background-position: 0% 50%; filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.4)); }
+  50% { filter: drop-shadow(0 0 16px rgba(134, 239, 172, 0.8)); }
+  100% { background-position: 200% 50%; filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.4)); }
+}
+
+.grid-wrap {
+  overflow-x: auto;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 22px repeat(18, minmax(18px, 1fr));
+  gap: 1px;
+  background: #252040;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2a2a40;
+}
+.cell {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cell.empty  { background: #12121f; }
+.cell.attacker { background: #12121f; color: #e0e0e0; font-size: 0.58rem; height: 26px; }
+.cell.defender span:first-child { display: none; }
+.cell.defender { background: #12121f; color: #e0e0e0; font-size: 0.58rem; justify-content: center; height: 26px; }
+
+.cell.t-super  { background: #5c1f1f; color: #ff6b6b; font-weight: 600; }
+.cell.t-weak   { background: #1a3d2a; color: #51cf66; }
+.cell.t-none   { background: #1a2a4a; color: #74c0fc; }
+.cell.t-normal { background: #1a1a28; color: #555; }
+.cell.t-x4     { background: #8b0000; color: #ff4444; font-weight: 700; }
+.cell.t-x025   { background: #0d3d1a; color: #2ecc71; }
+.cell.hl { outline: 1.5px solid #22c55e; outline-offset: -1px; }
+
+#bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 12px;
+  padding: 10px 20px 12px;
+  text-align: center;
+  z-index: 999;
+  display: none;
+  min-width: 240px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+#bar.show { display: block; }
+.bar-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.bar-side { color: #555; font-size: 0.7rem; }
+.bar-type { font-weight: 600; color: #fff; }
+.bar-vs { color: #22c55e; font-weight: 400; }
+.bar-result { font-size: 0.78rem; font-weight: 500; padding: 3px 14px; border-radius: 20px; margin-top: 6px; display: inline-block; }
+.bar-super  { background: #5c1f1f; color: #ff6b6b; }
+.bar-weak   { background: #1a3d2a; color: #51cf66; }
+.bar-none   { background: #1a2a4a; color: #74c0fc; }
+.bar-normal { background: #2a2a3a; color: #888; }
+.bar-x4     { background: #8b0000; color: #ff4444; }
+.bar-x025   { background: #0d3d1a; color: #2ecc71; }
+
+/* Dual type button */
+#dualBtn {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 100;
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  color: #888;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#dualBtn:hover { border-color: #22c55e; color: #22c55e; }
+#dualBtn.active { border-color: #22c55e; color: #22c55e; }
+
+/* Dual type modal */
+#dualModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#dualModal.show { display: flex; }
+.dm-card {
+  background: #1a1530;
+  border: 1px solid #252040;
+  border-radius: 16px;
+  padding: 24px 20px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  position: relative;
+}
+.dm-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.dm-calc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.dm-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+}
+.dm-line-attack,
+.dm-line-vs {
+  width: 104px;
+}
+.dm-line-defense {
+  width: max-content;
+}
+.dm-def-grid {
+  display: grid;
+  grid-template-columns: 104px 22px 104px;
+  align-items: center;
+  column-gap: 12px;
+}
+.dm-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+}
+.dm-lbl {
+  font-size: 0.7rem;
+  color: #888;
+  position: absolute;
+  right: calc(100% + 24px);
+  text-align: center;
+  white-space: nowrap;
+}
+.dm-sel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.dm-sel {
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: #e0e0e0;
+  font-size: 0.78rem;
+  outline: none;
+  width: 104px;
+  min-width: 104px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-align-last: center;
+  line-height: 1.2;
+}
+.dm-sel:focus { border-color: #22c55e; }
+.dm-sel option { text-align: center; }
+.dm-x,
+.dm-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 38px;
+  line-height: 1;
+  text-align: center;
+}
+.dm-x {
+  color: #22c55e;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.dm-vs {
+  font-size: 0.75rem;
+  color: #444;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.dm-result {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid #252040;
+  text-align: left;
+}
+.dm-group {
+  margin-bottom: 10px;
+}
+.dm-group-lbl {
+  font-size: 0.6rem;
+  color: #555;
+  margin-bottom: 5px;
+}
+.dm-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+.dm-type-chip {
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  min-width: 36px;
+  text-align: center;
+}
+.dm-type-chip.dm-super   { background: #5c1f1f; color: #ff6b6b; }
+.dm-type-chip.dm-weak    { background: #1a3d2a; color: #51cf66; }
+.dm-type-chip.dm-none    { background: #1a2a4a; color: #74c0fc; }
+.dm-type-chip.dm-x4      { background: #8b0000; color: #ff4444; font-weight: 700; }
+.dm-type-chip.dm-x025    { background: #0d3d1a; color: #2ecc71; }
+.dm-type-chip.dm-norm    { background: #1e1e30; color: #888; }
+.dm-mult { color: #aaa; font-size: 0.72rem; min-width: 26px; text-align: center; }
+.dm-sep { color: #555; font-size: 0.8rem; }
+.dm-sep.highlight { color: #22c55e; font-weight: 600; }
+.dm-eff { font-size: 0.62rem; padding: 2px 8px; border-radius: 20px; }
+.dm-eff-super { background: #5c1f1f; color: #ff6b6b; }
+.dm-eff-weak  { background: #1a3d2a; color: #51cf66; }
+.dm-eff-none  { background: #1a2a4a; color: #74c0fc; }
+.dm-eff-norm  { background: #1e1e30; color: #888; }
+.dm-eff-x4    { background: #8b0000; color: #ff4444; }
+.dm-eff-x025  { background: #0d3d1a; color: #2ecc71; }
+.dm-close {
+  position: absolute;
+  top: 10px; right: 12px;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.dm-empty { text-align: center; color: #444; font-size: 0.72rem; padding: 12px 0; }
+.dm-hint {
+  font-size: 0.6rem;
+  color: #444;
+  grid-column: 1 / 4;
+  justify-self: center;
+}
+.footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba(200, 180, 255, 0.35);
+  padding: 8px 0 4px;
+  letter-spacing: 0.05em;
+}
+</style>
+</head>
+<body>
+
+<div id="dualBtn" onclick="toggleDual()">⚔ 双属性</div>
+
+<div style="position:fixed;top:10px;right:12px;z-index:100;">
+  <a href="./gen9/pokedex.html" style="display:flex;align-items:center;gap:4px;background:#12121f;border:1px solid #2a2a50;color:#888;padding:5px 10px;border-radius:8px;font-size:0.65rem;text-decoration:none;">图鉴表 →</a>
+</div>
+
+<h1>宝可梦相性表 <small>第九世代</small></h1>
+
+<div class="grid-wrap" id="gridWrap">
+<div class="grid" id="grid"></div>
+</div>
+
+<div id="bar">
+  <div class="bar-line">
+    <span class="bar-side">攻</span><span id="barAtt" class="bar-type"></span>
+    <span class="bar-vs">×</span>
+    <span id="barDef" class="bar-type"></span>
+    <span class="bar-side">防</span>
+  </div>
+  <div class="bar-result" id="barResult"></div>
+</div>
+
+<div id="dualModal">
+  <div class="dm-card" style="position:relative">
+    <button class="dm-close" onclick="closeDual()">✕</button>
+    <div class="dm-title">⚔ 双属性相性计算</div>
+
+    <div class="dm-calc">
+      <div class="dm-line">
+        <div class="dm-line dm-line-attack">
+          <span class="dm-lbl">攻</span>
+          <select class="dm-sel" id="at1" onchange="calcDual()"></select>
+        </div>
+      </div>
+      <div class="dm-line dm-line-vs">
+        <div class="dm-vs">vs</div>
+      </div>
+      <div class="dm-line">
+        <div class="dm-line dm-line-defense">
+          <span class="dm-lbl">守</span>
+          <div class="dm-def-grid">
+            <select class="dm-sel" id="df1" onchange="calcDual()"></select>
+            <div class="dm-x">×</div>
+            <select class="dm-sel" id="df2" onchange="calcDual()"><option value="">—</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="dm-hint">防守属性2选填</div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="dm-result">
+      <div class="dm-empty" id="dualEmpty">请选择属性</div>
+      <div id="dualContent" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const N = 1, S = 2, W = 0.5, Z = 0;
+
+const E = [
+  [N,N,N,N,N,N,N,N,N,N,N,N,W,Z,N,N,W,N], // 0 Normal
+  [N,W,W,N,S,S,N,N,N,N,N,S,W,N,W,N,S,N], // 1 Fire
+  [N,S,W,N,W,N,N,N,S,N,N,N,N,N,W,N,N,N], // 2 Water
+  [N,N,S,W,W,N,N,N,Z,S,N,N,N,N,W,N,N,N], // 3 Electric
+  [N,W,S,N,W,N,N,W,S,W,N,W,N,N,W,N,W,N], // 4 Grass
+  [N,W,W,N,S,W,N,N,S,S,N,N,N,N,S,N,W,N], // 5 Ice
+  [S,N,N,N,N,S,N,W,N,W,W,S,S,Z,N,S,S,N], // 6 Fighting
+  [N,N,N,N,S,N,N,W,W,N,N,N,W,W,N,N,Z,N], // 7 Poison
+  [N,S,N,S,W,N,N,S,N,Z,N,W,S,N,N,N,S,N], // 8 Ground
+  [N,N,N,W,S,N,S,N,N,N,N,S,W,N,N,N,W,N], // 9 Flying
+  [N,N,N,N,N,N,S,S,N,N,W,N,N,N,N,Z,W,N], // 10 Psychic
+  [N,W,N,N,S,N,W,W,N,W,S,N,N,W,N,S,W,N], // 11 Bug
+  [N,S,N,N,N,S,W,N,W,S,N,S,N,N,N,N,W,N], // 12 Rock
+  [Z,N,N,N,N,N,N,N,N,N,S,N,N,S,N,W,N,N], // 13 Ghost
+  [N,N,N,N,N,N,N,N,N,N,N,N,N,N,S,N,W,N], // 14 Dragon
+  [N,W,W,W,N,S,N,N,N,N,N,N,S,N,N,N,N,N], // 15 Dark
+  [N,W,W,W,N,S,N,N,N,N,N,N,N,N,S,N,W,S], // 16 Steel
+  [N,S,N,N,N,N,N,S,W,N,S,N,N,N,N,N,N,N], // 17 Fairy
+];
+
+const labels = ['普','火','水','电','草','冰','斗','毒','地','飞','超','虫','岩','鬼','龙','恶','钢','妖'];
+const typeNames = ['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
+
+// --- Grid (single type) ---
+function multClass(m) {
+  if (m === 2) return 't-super';
+  if (m === 0.5) return 't-weak';
+  if (m === 0) return 't-none';
+  if (m === 4) return 't-x4';
+  if (m === 0.25) return 't-x025';
+  return 't-normal';
+}
+function effectText(m) {
+  if (m === 2) return '效果拔群';
+  if (m === 0.5) return '效果不佳';
+  if (m === 0) return '没有效果';
+  if (m === 4) return '效果绝佳 (4×)';
+  if (m === 0.25) return '效果不佳 (1/4×)';
+  return '普通';
+}
+function effectClass(m) {
+  if (m === 2) return 'bar-super';
+  if (m === 0.5) return 'bar-weak';
+  if (m === 0) return 'bar-none';
+  if (m === 4) return 'bar-x4';
+  if (m === 0.25) return 'bar-x025';
+  return 'bar-normal';
+}
+
+const grid = document.getElementById('grid');
+const bar = document.getElementById('bar');
+
+grid.appendChild(Object.assign(document.createElement('div'), { className: 'cell empty' }));
+for (let d = 0; d < 18; d++) {
+  const cell = document.createElement('div');
+  cell.className = 'cell defender';
+  const sp = document.createElement('span');
+  sp.textContent = labels[d];
+  sp.style.fontSize = '0.6rem';
+  cell.appendChild(document.createElement('span'));
+  cell.appendChild(sp);
+  grid.appendChild(cell);
+}
+for (let a = 0; a < 18; a++) {
+  const attCell = document.createElement('div');
+  attCell.className = 'cell attacker';
+  attCell.textContent = labels[a];
+  grid.appendChild(attCell);
+  for (let d = 0; d < 18; d++) {
+    const m = E[a][d];
+    const cell = document.createElement('div');
+    cell.className = 'cell ' + multClass(m);
+    cell.textContent = m === 1 ? '' : (m === 2 ? '×2' : m === 0.5 ? '×½' : m === 0 ? '×0' : m === 4 ? '×4' : '×¼');
+    cell.dataset.a = a;
+    cell.dataset.d = d;
+    grid.appendChild(cell);
+  }
+}
+grid.appendChild(document.createElement('div'));
+for (let d = 0; d < 18; d++) {
+  const cell = document.createElement('div');
+  cell.className = 'cell defender';
+  const sp = document.createElement('span');
+  sp.textContent = labels[d];
+  sp.style.fontSize = '0.6rem';
+  cell.appendChild(document.createElement('span'));
+  cell.appendChild(sp);
+  grid.appendChild(cell);
+}
+
+let isDragging = false, lastCell = null;
+
+function updateBar(a, d) {
+  document.getElementById('barAtt').textContent = labels[a];
+  document.getElementById('barDef').textContent = labels[d];
+  const m = E[a][d];
+  const be = document.getElementById('barResult');
+  be.textContent = effectText(m);
+  be.className = 'bar-result ' + effectClass(m);
+}
+
+function showBar(a, d) {
+  updateBar(a, d);
+  const cell = document.querySelector(`.cell[data-a="${a}"][data-d="${d}"]`);
+  const gridEl = document.getElementById('grid');
+  bar.classList.add('show');
+  if (cell && gridEl) {
+    const cellRect = cell.getBoundingClientRect();
+    const gridRect = gridEl.getBoundingClientRect();
+    const gridMid = gridRect.top + gridRect.height / 2;
+    const cellMid = cellRect.top + cellRect.height / 2;
+    const targetY = cellMid < gridMid
+      ? gridRect.top + gridRect.height * 3 / 4
+      : gridRect.top + gridRect.height / 4;
+    bar.style.top = targetY - bar.offsetHeight / 2 + 'px';
+    bar.style.bottom = '';
+  }
+}
+
+function hideBar() { bar.classList.remove('show'); }
+function clearHl() { document.querySelectorAll('.cell.hl').forEach(c => c.classList.remove('hl')); }
+
+document.addEventListener('touchstart', e => {
+  const cell = e.target.closest('.cell[data-a]');
+  if (!cell) return;
+  isDragging = true; lastCell = cell;
+  cell.classList.add('hl');
+  showBar(+cell.dataset.a, +cell.dataset.d);
+}, { passive: false });
+
+document.addEventListener('touchmove', e => {
+  if (!isDragging) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  const cell = el ? el.closest('.cell[data-a]') : null;
+  if (cell && cell !== lastCell) {
+    if (lastCell) lastCell.classList.remove('hl');
+    cell.classList.add('hl'); lastCell = cell;
+    showBar(+cell.dataset.a, +cell.dataset.d);
+  }
+}, { passive: false });
+
+document.addEventListener('touchend', () => {
+  if (!isDragging) return;
+  isDragging = false; clearHl(); hideBar(); lastCell = null;
+}, { passive: true });
+
+document.addEventListener('click', e => {
+  const cell = e.target.closest('.cell[data-a]');
+  if (!cell) return;
+  cell.classList.add('hl');
+  showBar(+cell.dataset.a, +cell.dataset.d);
+  setTimeout(() => { cell.classList.remove('hl'); }, 300);
+});
+
+// --- Dual type calculator ---
+const TYPES = typeNames.map((t, i) => ({ value: i, label: labels[i], name: t }));
+
+function toggleDual() {
+  document.getElementById('dualModal').classList.toggle('show');
+  document.getElementById('dualBtn').classList.toggle('active');
+}
+function closeDual() {
+  document.getElementById('dualModal').classList.remove('show');
+  document.getElementById('dualBtn').classList.remove('active');
+}
+document.getElementById('dualModal').addEventListener('click', e => {
+  if (e.target.id === 'dualModal') closeDual();
+});
+
+// Populate selects: only attack type (at1) and defense types (df1, df2)
+const blankOpt = '<option value="">—</option>';
+;[TYPES].forEach(() => {
+  document.getElementById('at1').innerHTML = TYPES.map(t => `<option value="${t.value}">${t.label}</option>`).join('');
+  document.getElementById('df1').innerHTML = document.getElementById('at1').innerHTML;
+  document.getElementById('df2').innerHTML = blankOpt + TYPES.map(t => `<option value="${t.value}">${t.label}</option>`).join('');
+});
+
+function multColor(cls) {
+  return { super:'dm-super', weak:'dm-weak', none:'dm-none', x4:'dm-x4', x025:'dm-x025', norm:'dm-norm' }[cls] || 'dm-norm';
+}
+function multLabel(m) {
+  if (m === 0) return '无';
+  if (m === 4) return '×4';
+  if (m === 2) return '×2';
+  if (m === 0.5) return '×½';
+  if (m === 0.25) return '×¼';
+  return '×1';
+}
+function multCls(m) {
+  if (m === 0) return 'none';
+  if (m === 0.25) return 'x025';
+  if (m === 0.5) return 'weak';
+  if (m === 2) return 'super';
+  if (m === 4) return 'x4';
+  return 'norm';
+}
+
+function calcDual() {
+  const a1v = document.getElementById('at1').value;
+  const d1v = document.getElementById('df1').value;
+  const d2v = document.getElementById('df2').value;
+
+  const empty = document.getElementById('dualEmpty');
+  const content = document.getElementById('dualContent');
+
+  if (!a1v || !d1v) {
+    empty.style.display = 'block';
+    empty.textContent = '请选择属性';
+    content.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const ai = parseInt(a1v);
+  const d1i = parseInt(d1v);
+  const d2i = d2v ? parseInt(d2v) : -1;
+  const aLabel = labels[ai];
+  const d1Label = labels[d1i];
+  const d2Label = d2i >= 0 ? labels[d2i] : null;
+
+  const parts1 = [E[ai][d1i]];
+  const parts2 = d2i >= 0 ? [E[ai][d2i]] : null;
+
+  const m1 = E[ai][d1i];
+  const m2 = d2i >= 0 ? E[ai][d2i] : null;
+  const total = m2 !== null ? m1 * m2 : m1;
+
+  content.style.display = 'block';
+  content.innerHTML = `
+    <div class="dm-group">
+      <div class="dm-group-lbl">防守属性 1 · ${d1Label}</div>
+      <div class="dm-row">
+        <span class="dm-type-chip ${multColor(multCls(m1))}">${d1Label}</span>
+        <span class="dm-sep highlight">×</span>
+        <span class="dm-mult">${multLabel(m1)}</span>
+        <span class="dm-eff dm-eff-${multCls(m1)}">${m1 === 2 ? '效果拔群' : m1 === 0.5 ? '效果不佳' : m1 === 0 ? '没有效果' : '普通'}</span>
+      </div>
+    </div>
+    ${d2Label ? `
+    <div class="dm-group">
+      <div class="dm-group-lbl">防守属性 2 · ${d2Label}</div>
+      <div class="dm-row">
+        <span class="dm-type-chip ${multColor(multCls(m2))}">${d2Label}</span>
+        <span class="dm-sep highlight">×</span>
+        <span class="dm-mult">${multLabel(m2)}</span>
+        <span class="dm-eff dm-eff-${multCls(m2)}">${m2 === 2 ? '效果拔群' : m2 === 0.5 ? '效果不佳' : m2 === 0 ? '没有效果' : '普通'}</span>
+      </div>
+    </div>
+    ` : ''}
+    <div class="dm-group" style="border-top:1px solid #252040;padding-top:10px;margin-top:4px">
+      <div class="dm-group-lbl">最终结果 · 攻击 ${aLabel}</div>
+      <div class="dm-row">
+        <span class="dm-type-chip ${multColor(multCls(total))}">${d1Label}${d2Label ? '×' + d2Label : ''}</span>
+        <span class="dm-sep highlight">=</span>
+        <span class="dm-mult">${multLabel(total)}</span>
+        <span class="dm-eff dm-eff-${multCls(total)}">${total > 1 ? '效果拔群' : total < 1 && total > 0 ? '效果不佳' : total === 0 ? '没有效果' : '普通'}</span>
+      </div>
+    </div>
+  `;
+}
+</script>
+<p class="footer">Design by Simon Diao</p>
+</body>
+</html>

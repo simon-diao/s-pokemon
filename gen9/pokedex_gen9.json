@@ -1,0 +1,2239 @@
+[
+  {
+    "id": 906,
+    "name": {
+      "english": "sprigatito",
+      "chinese": "新叶喵"
+    },
+    "type": [
+      "grass"
+    ],
+    "base": {
+      "HP": 40,
+      "Attack": 61,
+      "Defense": 54,
+      "Sp. Attack": 45,
+      "Sp. Defense": 45,
+      "Speed": 65
+    }
+  },
+  {
+    "id": 907,
+    "name": {
+      "english": "floragato",
+      "chinese": "蒂蕾喵"
+    },
+    "type": [
+      "grass"
+    ],
+    "base": {
+      "HP": 61,
+      "Attack": 80,
+      "Defense": 63,
+      "Sp. Attack": 60,
+      "Sp. Defense": 63,
+      "Speed": 83
+    }
+  },
+  {
+    "id": 908,
+    "name": {
+      "english": "meowscarada",
+      "chinese": "魔幻假面喵"
+    },
+    "type": [
+      "grass",
+      "dark"
+    ],
+    "base": {
+      "HP": 76,
+      "Attack": 110,
+      "Defense": 70,
+      "Sp. Attack": 81,
+      "Sp. Defense": 70,
+      "Speed": 123
+    }
+  },
+  {
+    "id": 909,
+    "name": {
+      "english": "fuecoco",
+      "chinese": "呆火鳄"
+    },
+    "type": [
+      "fire"
+    ],
+    "base": {
+      "HP": 67,
+      "Attack": 45,
+      "Defense": 59,
+      "Sp. Attack": 63,
+      "Sp. Defense": 40,
+      "Speed": 36
+    }
+  },
+  {
+    "id": 910,
+    "name": {
+      "english": "crocalor",
+      "chinese": "炙烫鳄"
+    },
+    "type": [
+      "fire"
+    ],
+    "base": {
+      "HP": 81,
+      "Attack": 55,
+      "Defense": 78,
+      "Sp. Attack": 90,
+      "Sp. Defense": 58,
+      "Speed": 49
+    }
+  },
+  {
+    "id": 911,
+    "name": {
+      "english": "skeledirge",
+      "chinese": "骨纹巨声鳄"
+    },
+    "type": [
+      "fire",
+      "ghost"
+    ],
+    "base": {
+      "HP": 104,
+      "Attack": 75,
+      "Defense": 100,
+      "Sp. Attack": 110,
+      "Sp. Defense": 75,
+      "Speed": 66
+    }
+  },
+  {
+    "id": 912,
+    "name": {
+      "english": "quaxly",
+      "chinese": "润水鸭"
+    },
+    "type": [
+      "water"
+    ],
+    "base": {
+      "HP": 55,
+      "Attack": 65,
+      "Defense": 45,
+      "Sp. Attack": 50,
+      "Sp. Defense": 45,
+      "Speed": 50
+    }
+  },
+  {
+    "id": 913,
+    "name": {
+      "english": "quaxwell",
+      "chinese": "涌跃鸭"
+    },
+    "type": [
+      "water"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 85,
+      "Defense": 65,
+      "Sp. Attack": 65,
+      "Sp. Defense": 60,
+      "Speed": 65
+    }
+  },
+  {
+    "id": 914,
+    "name": {
+      "english": "quaquaval",
+      "chinese": "狂欢浪舞鸭"
+    },
+    "type": [
+      "water",
+      "fighting"
+    ],
+    "base": {
+      "HP": 85,
+      "Attack": 120,
+      "Defense": 80,
+      "Sp. Attack": 85,
+      "Sp. Defense": 75,
+      "Speed": 85
+    }
+  },
+  {
+    "id": 915,
+    "name": {
+      "english": "lechonk",
+      "chinese": "爱吃豚"
+    },
+    "type": [
+      "normal"
+    ],
+    "base": {
+      "HP": 54,
+      "Attack": 45,
+      "Defense": 40,
+      "Sp. Attack": 35,
+      "Sp. Defense": 45,
+      "Speed": 35
+    }
+  },
+  {
+    "id": 916,
+    "name": {
+      "english": "oinkologne-male",
+      "chinese": "飘香豚"
+    },
+    "type": [
+      "normal"
+    ],
+    "base": {
+      "HP": 110,
+      "Attack": 100,
+      "Defense": 75,
+      "Sp. Attack": 59,
+      "Sp. Defense": 80,
+      "Speed": 65
+    }
+  },
+  {
+    "id": 917,
+    "name": {
+      "english": "tarountula",
+      "chinese": "团珠蛛"
+    },
+    "type": [
+      "bug"
+    ],
+    "base": {
+      "HP": 35,
+      "Attack": 41,
+      "Defense": 45,
+      "Sp. Attack": 29,
+      "Sp. Defense": 40,
+      "Speed": 20
+    }
+  },
+  {
+    "id": 918,
+    "name": {
+      "english": "spidops",
+      "chinese": "操陷蛛"
+    },
+    "type": [
+      "bug"
+    ],
+    "base": {
+      "HP": 60,
+      "Attack": 79,
+      "Defense": 92,
+      "Sp. Attack": 52,
+      "Sp. Defense": 86,
+      "Speed": 35
+    }
+  },
+  {
+    "id": 919,
+    "name": {
+      "english": "nymble",
+      "chinese": "豆蟋蟀"
+    },
+    "type": [
+      "bug"
+    ],
+    "base": {
+      "HP": 33,
+      "Attack": 46,
+      "Defense": 40,
+      "Sp. Attack": 21,
+      "Sp. Defense": 25,
+      "Speed": 45
+    }
+  },
+  {
+    "id": 920,
+    "name": {
+      "english": "lokix",
+      "chinese": "烈腿蝗"
+    },
+    "type": [
+      "bug",
+      "dark"
+    ],
+    "base": {
+      "HP": 71,
+      "Attack": 102,
+      "Defense": 78,
+      "Sp. Attack": 52,
+      "Sp. Defense": 55,
+      "Speed": 92
+    }
+  },
+  {
+    "id": 921,
+    "name": {
+      "english": "pawmi",
+      "chinese": "布拨"
+    },
+    "type": [
+      "electric"
+    ],
+    "base": {
+      "HP": 45,
+      "Attack": 50,
+      "Defense": 20,
+      "Sp. Attack": 40,
+      "Sp. Defense": 25,
+      "Speed": 60
+    }
+  },
+  {
+    "id": 922,
+    "name": {
+      "english": "pawmo",
+      "chinese": "布土拨"
+    },
+    "type": [
+      "electric",
+      "fighting"
+    ],
+    "base": {
+      "HP": 60,
+      "Attack": 75,
+      "Defense": 40,
+      "Sp. Attack": 50,
+      "Sp. Defense": 40,
+      "Speed": 85
+    }
+  },
+  {
+    "id": 923,
+    "name": {
+      "english": "pawmot",
+      "chinese": "巴布土拨"
+    },
+    "type": [
+      "electric",
+      "fighting"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 115,
+      "Defense": 70,
+      "Sp. Attack": 70,
+      "Sp. Defense": 60,
+      "Speed": 105
+    }
+  },
+  {
+    "id": 924,
+    "name": {
+      "english": "tandemaus",
+      "chinese": "一对鼠"
+    },
+    "type": [
+      "normal"
+    ],
+    "base": {
+      "HP": 50,
+      "Attack": 50,
+      "Defense": 45,
+      "Sp. Attack": 40,
+      "Sp. Defense": 45,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 925,
+    "name": {
+      "english": "maushold-family-of-four",
+      "chinese": "一家鼠"
+    },
+    "type": [
+      "normal"
+    ],
+    "base": {
+      "HP": 74,
+      "Attack": 75,
+      "Defense": 70,
+      "Sp. Attack": 65,
+      "Sp. Defense": 75,
+      "Speed": 111
+    }
+  },
+  {
+    "id": 926,
+    "name": {
+      "english": "fidough",
+      "chinese": "狗仔包"
+    },
+    "type": [
+      "fairy"
+    ],
+    "base": {
+      "HP": 37,
+      "Attack": 55,
+      "Defense": 70,
+      "Sp. Attack": 30,
+      "Sp. Defense": 55,
+      "Speed": 65
+    }
+  },
+  {
+    "id": 927,
+    "name": {
+      "english": "dachsbun",
+      "chinese": "麻花犬"
+    },
+    "type": [
+      "fairy"
+    ],
+    "base": {
+      "HP": 57,
+      "Attack": 80,
+      "Defense": 115,
+      "Sp. Attack": 50,
+      "Sp. Defense": 80,
+      "Speed": 95
+    }
+  },
+  {
+    "id": 928,
+    "name": {
+      "english": "smoliv",
+      "chinese": "迷你芙"
+    },
+    "type": [
+      "grass",
+      "normal"
+    ],
+    "base": {
+      "HP": 41,
+      "Attack": 35,
+      "Defense": 45,
+      "Sp. Attack": 58,
+      "Sp. Defense": 51,
+      "Speed": 30
+    }
+  },
+  {
+    "id": 929,
+    "name": {
+      "english": "dolliv",
+      "chinese": "奥利纽"
+    },
+    "type": [
+      "grass",
+      "normal"
+    ],
+    "base": {
+      "HP": 52,
+      "Attack": 53,
+      "Defense": 60,
+      "Sp. Attack": 78,
+      "Sp. Defense": 78,
+      "Speed": 33
+    }
+  },
+  {
+    "id": 930,
+    "name": {
+      "english": "arboliva",
+      "chinese": "奥利瓦"
+    },
+    "type": [
+      "grass",
+      "normal"
+    ],
+    "base": {
+      "HP": 78,
+      "Attack": 69,
+      "Defense": 90,
+      "Sp. Attack": 125,
+      "Sp. Defense": 109,
+      "Speed": 39
+    }
+  },
+  {
+    "id": 931,
+    "name": {
+      "english": "squawkabilly-green-plumage",
+      "chinese": "怒鹦哥"
+    },
+    "type": [
+      "normal",
+      "flying"
+    ],
+    "base": {
+      "HP": 82,
+      "Attack": 96,
+      "Defense": 51,
+      "Sp. Attack": 45,
+      "Sp. Defense": 51,
+      "Speed": 92
+    }
+  },
+  {
+    "id": 932,
+    "name": {
+      "english": "nacli",
+      "chinese": "盐石宝"
+    },
+    "type": [
+      "rock"
+    ],
+    "base": {
+      "HP": 55,
+      "Attack": 55,
+      "Defense": 75,
+      "Sp. Attack": 35,
+      "Sp. Defense": 35,
+      "Speed": 25
+    }
+  },
+  {
+    "id": 933,
+    "name": {
+      "english": "naclstack",
+      "chinese": "盐石垒"
+    },
+    "type": [
+      "rock"
+    ],
+    "base": {
+      "HP": 60,
+      "Attack": 60,
+      "Defense": 100,
+      "Sp. Attack": 35,
+      "Sp. Defense": 65,
+      "Speed": 35
+    }
+  },
+  {
+    "id": 934,
+    "name": {
+      "english": "garganacl",
+      "chinese": "盐石巨灵"
+    },
+    "type": [
+      "rock"
+    ],
+    "base": {
+      "HP": 100,
+      "Attack": 100,
+      "Defense": 130,
+      "Sp. Attack": 45,
+      "Sp. Defense": 90,
+      "Speed": 35
+    }
+  },
+  {
+    "id": 935,
+    "name": {
+      "english": "charcadet",
+      "chinese": "炭小侍"
+    },
+    "type": [
+      "fire"
+    ],
+    "base": {
+      "HP": 40,
+      "Attack": 50,
+      "Defense": 40,
+      "Sp. Attack": 50,
+      "Sp. Defense": 40,
+      "Speed": 35
+    }
+  },
+  {
+    "id": 936,
+    "name": {
+      "english": "armarouge",
+      "chinese": "红莲铠骑"
+    },
+    "type": [
+      "fire",
+      "psychic"
+    ],
+    "base": {
+      "HP": 85,
+      "Attack": 60,
+      "Defense": 100,
+      "Sp. Attack": 125,
+      "Sp. Defense": 80,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 937,
+    "name": {
+      "english": "ceruledge",
+      "chinese": "苍炎刃鬼"
+    },
+    "type": [
+      "fire",
+      "ghost"
+    ],
+    "base": {
+      "HP": 75,
+      "Attack": 125,
+      "Defense": 80,
+      "Sp. Attack": 60,
+      "Sp. Defense": 100,
+      "Speed": 85
+    }
+  },
+  {
+    "id": 938,
+    "name": {
+      "english": "tadbulb",
+      "chinese": "光蚪仔"
+    },
+    "type": [
+      "electric"
+    ],
+    "base": {
+      "HP": 61,
+      "Attack": 31,
+      "Defense": 41,
+      "Sp. Attack": 59,
+      "Sp. Defense": 35,
+      "Speed": 45
+    }
+  },
+  {
+    "id": 939,
+    "name": {
+      "english": "bellibolt",
+      "chinese": "电肚蛙"
+    },
+    "type": [
+      "electric"
+    ],
+    "base": {
+      "HP": 109,
+      "Attack": 64,
+      "Defense": 91,
+      "Sp. Attack": 103,
+      "Sp. Defense": 83,
+      "Speed": 45
+    }
+  },
+  {
+    "id": 940,
+    "name": {
+      "english": "wattrel",
+      "chinese": "电海燕"
+    },
+    "type": [
+      "electric",
+      "flying"
+    ],
+    "base": {
+      "HP": 40,
+      "Attack": 40,
+      "Defense": 35,
+      "Sp. Attack": 55,
+      "Sp. Defense": 40,
+      "Speed": 70
+    }
+  },
+  {
+    "id": 941,
+    "name": {
+      "english": "kilowattrel",
+      "chinese": "大电海燕"
+    },
+    "type": [
+      "electric",
+      "flying"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 70,
+      "Defense": 60,
+      "Sp. Attack": 105,
+      "Sp. Defense": 60,
+      "Speed": 125
+    }
+  },
+  {
+    "id": 942,
+    "name": {
+      "english": "maschiff",
+      "chinese": "偶叫獒"
+    },
+    "type": [
+      "dark"
+    ],
+    "base": {
+      "HP": 60,
+      "Attack": 78,
+      "Defense": 60,
+      "Sp. Attack": 40,
+      "Sp. Defense": 51,
+      "Speed": 51
+    }
+  },
+  {
+    "id": 943,
+    "name": {
+      "english": "mabosstiff",
+      "chinese": "獒教父"
+    },
+    "type": [
+      "dark"
+    ],
+    "base": {
+      "HP": 80,
+      "Attack": 120,
+      "Defense": 90,
+      "Sp. Attack": 60,
+      "Sp. Defense": 70,
+      "Speed": 85
+    }
+  },
+  {
+    "id": 944,
+    "name": {
+      "english": "shroodle",
+      "chinese": "滋汁鼹"
+    },
+    "type": [
+      "poison",
+      "normal"
+    ],
+    "base": {
+      "HP": 40,
+      "Attack": 65,
+      "Defense": 35,
+      "Sp. Attack": 40,
+      "Sp. Defense": 35,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 945,
+    "name": {
+      "english": "grafaiai",
+      "chinese": "涂标客"
+    },
+    "type": [
+      "poison",
+      "normal"
+    ],
+    "base": {
+      "HP": 63,
+      "Attack": 95,
+      "Defense": 65,
+      "Sp. Attack": 80,
+      "Sp. Defense": 72,
+      "Speed": 110
+    }
+  },
+  {
+    "id": 946,
+    "name": {
+      "english": "bramblin",
+      "chinese": "纳噬草"
+    },
+    "type": [
+      "grass",
+      "ghost"
+    ],
+    "base": {
+      "HP": 40,
+      "Attack": 65,
+      "Defense": 30,
+      "Sp. Attack": 45,
+      "Sp. Defense": 35,
+      "Speed": 60
+    }
+  },
+  {
+    "id": 947,
+    "name": {
+      "english": "brambleghast",
+      "chinese": "怖纳噬草"
+    },
+    "type": [
+      "grass",
+      "ghost"
+    ],
+    "base": {
+      "HP": 55,
+      "Attack": 115,
+      "Defense": 70,
+      "Sp. Attack": 80,
+      "Sp. Defense": 70,
+      "Speed": 90
+    }
+  },
+  {
+    "id": 948,
+    "name": {
+      "english": "toedscool",
+      "chinese": "原野水母"
+    },
+    "type": [
+      "ground",
+      "grass"
+    ],
+    "base": {
+      "HP": 40,
+      "Attack": 40,
+      "Defense": 35,
+      "Sp. Attack": 50,
+      "Sp. Defense": 100,
+      "Speed": 70
+    }
+  },
+  {
+    "id": 949,
+    "name": {
+      "english": "toedscruel",
+      "chinese": "陆地水母"
+    },
+    "type": [
+      "ground",
+      "grass"
+    ],
+    "base": {
+      "HP": 80,
+      "Attack": 70,
+      "Defense": 65,
+      "Sp. Attack": 80,
+      "Sp. Defense": 120,
+      "Speed": 100
+    }
+  },
+  {
+    "id": 950,
+    "name": {
+      "english": "klawf",
+      "chinese": "毛崖蟹"
+    },
+    "type": [
+      "rock"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 100,
+      "Defense": 115,
+      "Sp. Attack": 35,
+      "Sp. Defense": 55,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 951,
+    "name": {
+      "english": "capsakid",
+      "chinese": "热辣娃"
+    },
+    "type": [
+      "grass"
+    ],
+    "base": {
+      "HP": 50,
+      "Attack": 62,
+      "Defense": 40,
+      "Sp. Attack": 62,
+      "Sp. Defense": 40,
+      "Speed": 50
+    }
+  },
+  {
+    "id": 952,
+    "name": {
+      "english": "scovillain",
+      "chinese": "狠辣椒"
+    },
+    "type": [
+      "grass",
+      "fire"
+    ],
+    "base": {
+      "HP": 65,
+      "Attack": 108,
+      "Defense": 65,
+      "Sp. Attack": 108,
+      "Sp. Defense": 65,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 953,
+    "name": {
+      "english": "rellor",
+      "chinese": "虫滚泥"
+    },
+    "type": [
+      "bug"
+    ],
+    "base": {
+      "HP": 41,
+      "Attack": 50,
+      "Defense": 60,
+      "Sp. Attack": 31,
+      "Sp. Defense": 58,
+      "Speed": 30
+    }
+  },
+  {
+    "id": 954,
+    "name": {
+      "english": "rabsca",
+      "chinese": "虫甲圣"
+    },
+    "type": [
+      "bug",
+      "psychic"
+    ],
+    "base": {
+      "HP": 75,
+      "Attack": 50,
+      "Defense": 85,
+      "Sp. Attack": 115,
+      "Sp. Defense": 100,
+      "Speed": 45
+    }
+  },
+  {
+    "id": 955,
+    "name": {
+      "english": "flittle",
+      "chinese": "飘飘雏"
+    },
+    "type": [
+      "psychic"
+    ],
+    "base": {
+      "HP": 30,
+      "Attack": 35,
+      "Defense": 30,
+      "Sp. Attack": 55,
+      "Sp. Defense": 30,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 956,
+    "name": {
+      "english": "espathra",
+      "chinese": "超能艳鸵"
+    },
+    "type": [
+      "psychic"
+    ],
+    "base": {
+      "HP": 95,
+      "Attack": 60,
+      "Defense": 60,
+      "Sp. Attack": 101,
+      "Sp. Defense": 60,
+      "Speed": 105
+    }
+  },
+  {
+    "id": 957,
+    "name": {
+      "english": "tinkatink",
+      "chinese": "小锻匠"
+    },
+    "type": [
+      "fairy",
+      "steel"
+    ],
+    "base": {
+      "HP": 50,
+      "Attack": 45,
+      "Defense": 45,
+      "Sp. Attack": 35,
+      "Sp. Defense": 64,
+      "Speed": 58
+    }
+  },
+  {
+    "id": 958,
+    "name": {
+      "english": "tinkatuff",
+      "chinese": "巧锻匠"
+    },
+    "type": [
+      "fairy",
+      "steel"
+    ],
+    "base": {
+      "HP": 65,
+      "Attack": 55,
+      "Defense": 55,
+      "Sp. Attack": 45,
+      "Sp. Defense": 82,
+      "Speed": 78
+    }
+  },
+  {
+    "id": 959,
+    "name": {
+      "english": "tinkaton",
+      "chinese": "巨锻匠"
+    },
+    "type": [
+      "fairy",
+      "steel"
+    ],
+    "base": {
+      "HP": 85,
+      "Attack": 75,
+      "Defense": 77,
+      "Sp. Attack": 70,
+      "Sp. Defense": 105,
+      "Speed": 94
+    }
+  },
+  {
+    "id": 960,
+    "name": {
+      "english": "wiglett",
+      "chinese": "海地鼠"
+    },
+    "type": [
+      "water"
+    ],
+    "base": {
+      "HP": 10,
+      "Attack": 55,
+      "Defense": 25,
+      "Sp. Attack": 35,
+      "Sp. Defense": 25,
+      "Speed": 95
+    }
+  },
+  {
+    "id": 961,
+    "name": {
+      "english": "wugtrio",
+      "chinese": "三海地鼠"
+    },
+    "type": [
+      "water"
+    ],
+    "base": {
+      "HP": 35,
+      "Attack": 100,
+      "Defense": 50,
+      "Sp. Attack": 50,
+      "Sp. Defense": 70,
+      "Speed": 120
+    }
+  },
+  {
+    "id": 962,
+    "name": {
+      "english": "bombirdier",
+      "chinese": "下石鸟"
+    },
+    "type": [
+      "flying",
+      "dark"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 103,
+      "Defense": 85,
+      "Sp. Attack": 60,
+      "Sp. Defense": 85,
+      "Speed": 82
+    }
+  },
+  {
+    "id": 963,
+    "name": {
+      "english": "finizen",
+      "chinese": "波普海豚"
+    },
+    "type": [
+      "water"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 45,
+      "Defense": 40,
+      "Sp. Attack": 45,
+      "Sp. Defense": 40,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 964,
+    "name": {
+      "english": "palafin-zero",
+      "chinese": "海豚侠"
+    },
+    "type": [
+      "water"
+    ],
+    "base": {
+      "HP": 100,
+      "Attack": 70,
+      "Defense": 72,
+      "Sp. Attack": 53,
+      "Sp. Defense": 62,
+      "Speed": 100
+    }
+  },
+  {
+    "id": 965,
+    "name": {
+      "english": "varoom",
+      "chinese": "噗隆隆"
+    },
+    "type": [
+      "steel",
+      "poison"
+    ],
+    "base": {
+      "HP": 45,
+      "Attack": 70,
+      "Defense": 63,
+      "Sp. Attack": 30,
+      "Sp. Defense": 45,
+      "Speed": 47
+    }
+  },
+  {
+    "id": 966,
+    "name": {
+      "english": "revavroom",
+      "chinese": "普隆隆姆"
+    },
+    "type": [
+      "steel",
+      "poison"
+    ],
+    "base": {
+      "HP": 80,
+      "Attack": 119,
+      "Defense": 90,
+      "Sp. Attack": 54,
+      "Sp. Defense": 67,
+      "Speed": 90
+    }
+  },
+  {
+    "id": 967,
+    "name": {
+      "english": "cyclizar",
+      "chinese": "摩托蜥"
+    },
+    "type": [
+      "dragon",
+      "normal"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 95,
+      "Defense": 65,
+      "Sp. Attack": 85,
+      "Sp. Defense": 65,
+      "Speed": 121
+    }
+  },
+  {
+    "id": 968,
+    "name": {
+      "english": "orthworm",
+      "chinese": "拖拖蚓"
+    },
+    "type": [
+      "steel"
+    ],
+    "base": {
+      "HP": 70,
+      "Attack": 85,
+      "Defense": 145,
+      "Sp. Attack": 60,
+      "Sp. Defense": 55,
+      "Speed": 65
+    }
+  },
+  {
+    "id": 969,
+    "name": {
+      "english": "glimmet",
+      "chinese": "晶光芽"
+    },
+    "type": [
+      "rock",
+      "poison"
+    ],
+    "base": {
+      "HP": 48,
+      "Attack": 35,
+      "Defense": 42,
+      "Sp. Attack": 105,
+      "Sp. Defense": 60,
+      "Speed": 60
+    }
+  },
+  {
+    "id": 970,
+    "name": {
+      "english": "glimmora",
+      "chinese": "晶光花"
+    },
+    "type": [
+      "rock",
+      "poison"
+    ],
+    "base": {
+      "HP": 83,
+      "Attack": 55,
+      "Defense": 90,
+      "Sp. Attack": 130,
+      "Sp. Defense": 81,
+      "Speed": 86
+    }
+  },
+  {
+    "id": 971,
+    "name": {
+      "english": "greavard",
+      "chinese": "墓仔狗"
+    },
+    "type": [
+      "ghost"
+    ],
+    "base": {
+      "HP": 50,
+      "Attack": 61,
+      "Defense": 60,
+      "Sp. Attack": 30,
+      "Sp. Defense": 55,
+      "Speed": 34
+    }
+  },
+  {
+    "id": 972,
+    "name": {
+      "english": "houndstone",
+      "chinese": "墓扬犬"
+    },
+    "type": [
+      "ghost"
+    ],
+    "base": {
+      "HP": 72,
+      "Attack": 101,
+      "Defense": 100,
+      "Sp. Attack": 50,
+      "Sp. Defense": 97,
+      "Speed": 68
+    }
+  },
+  {
+    "id": 973,
+    "name": {
+      "english": "flamigo",
+      "chinese": "纏红鹤"
+    },
+    "type": [
+      "flying",
+      "fighting"
+    ],
+    "base": {
+      "HP": 82,
+      "Attack": 115,
+      "Defense": 74,
+      "Sp. Attack": 75,
+      "Sp. Defense": 64,
+      "Speed": 90
+    }
+  },
+  {
+    "id": 974,
+    "name": {
+      "english": "cetoddle",
+      "chinese": "走鲸"
+    },
+    "type": [
+      "ice"
+    ],
+    "base": {
+      "HP": 108,
+      "Attack": 68,
+      "Defense": 45,
+      "Sp. Attack": 30,
+      "Sp. Defense": 40,
+      "Speed": 43
+    }
+  },
+  {
+    "id": 975,
+    "name": {
+      "english": "cetitan",
+      "chinese": "浩大鲸"
+    },
+    "type": [
+      "ice"
+    ],
+    "base": {
+      "HP": 170,
+      "Attack": 113,
+      "Defense": 65,
+      "Sp. Attack": 45,
+      "Sp. Defense": 55,
+      "Speed": 73
+    }
+  },
+  {
+    "id": 976,
+    "name": {
+      "english": "veluza",
+      "chinese": "轻身鳕"
+    },
+    "type": [
+      "water",
+      "psychic"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 102,
+      "Defense": 73,
+      "Sp. Attack": 78,
+      "Sp. Defense": 65,
+      "Speed": 70
+    }
+  },
+  {
+    "id": 977,
+    "name": {
+      "english": "dondozo",
+      "chinese": "吃吼霸"
+    },
+    "type": [
+      "water"
+    ],
+    "base": {
+      "HP": 150,
+      "Attack": 100,
+      "Defense": 115,
+      "Sp. Attack": 65,
+      "Sp. Defense": 65,
+      "Speed": 35
+    }
+  },
+  {
+    "id": 978,
+    "name": {
+      "english": "tatsugiri-curly",
+      "chinese": "米立龙"
+    },
+    "type": [
+      "dragon",
+      "water"
+    ],
+    "base": {
+      "HP": 68,
+      "Attack": 50,
+      "Defense": 60,
+      "Sp. Attack": 120,
+      "Sp. Defense": 95,
+      "Speed": 82
+    }
+  },
+  {
+    "id": 979,
+    "name": {
+      "english": "annihilape",
+      "chinese": "弃世猴"
+    },
+    "type": [
+      "fighting",
+      "ghost"
+    ],
+    "base": {
+      "HP": 110,
+      "Attack": 115,
+      "Defense": 80,
+      "Sp. Attack": 50,
+      "Sp. Defense": 90,
+      "Speed": 90
+    }
+  },
+  {
+    "id": 980,
+    "name": {
+      "english": "clodsire",
+      "chinese": "土王"
+    },
+    "type": [
+      "poison",
+      "ground"
+    ],
+    "base": {
+      "HP": 130,
+      "Attack": 75,
+      "Defense": 60,
+      "Sp. Attack": 45,
+      "Sp. Defense": 100,
+      "Speed": 20
+    }
+  },
+  {
+    "id": 981,
+    "name": {
+      "english": "farigiraf",
+      "chinese": "奇麒麟"
+    },
+    "type": [
+      "normal",
+      "psychic"
+    ],
+    "base": {
+      "HP": 120,
+      "Attack": 90,
+      "Defense": 70,
+      "Sp. Attack": 110,
+      "Sp. Defense": 70,
+      "Speed": 60
+    }
+  },
+  {
+    "id": 982,
+    "name": {
+      "english": "dudunsparce-two-segment",
+      "chinese": "土龙节节"
+    },
+    "type": [
+      "normal"
+    ],
+    "base": {
+      "HP": 125,
+      "Attack": 100,
+      "Defense": 80,
+      "Sp. Attack": 85,
+      "Sp. Defense": 75,
+      "Speed": 55
+    }
+  },
+  {
+    "id": 983,
+    "name": {
+      "english": "kingambit",
+      "chinese": "仆刀将军"
+    },
+    "type": [
+      "dark",
+      "steel"
+    ],
+    "base": {
+      "HP": 100,
+      "Attack": 135,
+      "Defense": 120,
+      "Sp. Attack": 60,
+      "Sp. Defense": 85,
+      "Speed": 50
+    }
+  },
+  {
+    "id": 984,
+    "name": {
+      "english": "great-tusk",
+      "chinese": "雄伟牙"
+    },
+    "type": [
+      "ground",
+      "fighting"
+    ],
+    "base": {
+      "HP": 115,
+      "Attack": 131,
+      "Defense": 131,
+      "Sp. Attack": 53,
+      "Sp. Defense": 53,
+      "Speed": 87
+    }
+  },
+  {
+    "id": 985,
+    "name": {
+      "english": "scream-tail",
+      "chinese": "吼叫尾"
+    },
+    "type": [
+      "fairy",
+      "psychic"
+    ],
+    "base": {
+      "HP": 115,
+      "Attack": 65,
+      "Defense": 99,
+      "Sp. Attack": 65,
+      "Sp. Defense": 115,
+      "Speed": 111
+    }
+  },
+  {
+    "id": 986,
+    "name": {
+      "english": "brute-bonnet",
+      "chinese": "猛恶菇"
+    },
+    "type": [
+      "grass",
+      "dark"
+    ],
+    "base": {
+      "HP": 111,
+      "Attack": 127,
+      "Defense": 99,
+      "Sp. Attack": 79,
+      "Sp. Defense": 99,
+      "Speed": 55
+    }
+  },
+  {
+    "id": 987,
+    "name": {
+      "english": "flutter-mane",
+      "chinese": "振翼发"
+    },
+    "type": [
+      "ghost",
+      "fairy"
+    ],
+    "base": {
+      "HP": 55,
+      "Attack": 55,
+      "Defense": 55,
+      "Sp. Attack": 135,
+      "Sp. Defense": 135,
+      "Speed": 135
+    }
+  },
+  {
+    "id": 988,
+    "name": {
+      "english": "slither-wing",
+      "chinese": "爬地翅"
+    },
+    "type": [
+      "bug",
+      "fighting"
+    ],
+    "base": {
+      "HP": 85,
+      "Attack": 135,
+      "Defense": 79,
+      "Sp. Attack": 85,
+      "Sp. Defense": 105,
+      "Speed": 81
+    }
+  },
+  {
+    "id": 989,
+    "name": {
+      "english": "sandy-shocks",
+      "chinese": "沙铁皮"
+    },
+    "type": [
+      "electric",
+      "ground"
+    ],
+    "base": {
+      "HP": 85,
+      "Attack": 81,
+      "Defense": 97,
+      "Sp. Attack": 121,
+      "Sp. Defense": 85,
+      "Speed": 101
+    }
+  },
+  {
+    "id": 990,
+    "name": {
+      "english": "iron-treads",
+      "chinese": "铁轍迹"
+    },
+    "type": [
+      "ground",
+      "steel"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 112,
+      "Defense": 120,
+      "Sp. Attack": 72,
+      "Sp. Defense": 70,
+      "Speed": 106
+    }
+  },
+  {
+    "id": 991,
+    "name": {
+      "english": "iron-bundle",
+      "chinese": "铁包袱"
+    },
+    "type": [
+      "ice",
+      "water"
+    ],
+    "base": {
+      "HP": 56,
+      "Attack": 80,
+      "Defense": 114,
+      "Sp. Attack": 124,
+      "Sp. Defense": 60,
+      "Speed": 136
+    }
+  },
+  {
+    "id": 992,
+    "name": {
+      "english": "iron-hands",
+      "chinese": "铁臂膀"
+    },
+    "type": [
+      "fighting",
+      "electric"
+    ],
+    "base": {
+      "HP": 154,
+      "Attack": 140,
+      "Defense": 108,
+      "Sp. Attack": 50,
+      "Sp. Defense": 68,
+      "Speed": 50
+    }
+  },
+  {
+    "id": 993,
+    "name": {
+      "english": "iron-jugulis",
+      "chinese": "铁脖颈"
+    },
+    "type": [
+      "dark",
+      "flying"
+    ],
+    "base": {
+      "HP": 94,
+      "Attack": 80,
+      "Defense": 86,
+      "Sp. Attack": 122,
+      "Sp. Defense": 80,
+      "Speed": 108
+    }
+  },
+  {
+    "id": 994,
+    "name": {
+      "english": "iron-moth",
+      "chinese": "铁毒蛾"
+    },
+    "type": [
+      "fire",
+      "poison"
+    ],
+    "base": {
+      "HP": 80,
+      "Attack": 70,
+      "Defense": 60,
+      "Sp. Attack": 140,
+      "Sp. Defense": 110,
+      "Speed": 110
+    }
+  },
+  {
+    "id": 995,
+    "name": {
+      "english": "iron-thorns",
+      "chinese": "铁荆棘"
+    },
+    "type": [
+      "rock",
+      "electric"
+    ],
+    "base": {
+      "HP": 100,
+      "Attack": 134,
+      "Defense": 110,
+      "Sp. Attack": 70,
+      "Sp. Defense": 84,
+      "Speed": 72
+    }
+  },
+  {
+    "id": 996,
+    "name": {
+      "english": "frigibax",
+      "chinese": "凉脊龙"
+    },
+    "type": [
+      "dragon",
+      "ice"
+    ],
+    "base": {
+      "HP": 65,
+      "Attack": 75,
+      "Defense": 45,
+      "Sp. Attack": 35,
+      "Sp. Defense": 45,
+      "Speed": 55
+    }
+  },
+  {
+    "id": 997,
+    "name": {
+      "english": "arctibax",
+      "chinese": "冻脊龙"
+    },
+    "type": [
+      "dragon",
+      "ice"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 95,
+      "Defense": 66,
+      "Sp. Attack": 45,
+      "Sp. Defense": 65,
+      "Speed": 62
+    }
+  },
+  {
+    "id": 998,
+    "name": {
+      "english": "baxcalibur",
+      "chinese": "戟脊龙"
+    },
+    "type": [
+      "dragon",
+      "ice"
+    ],
+    "base": {
+      "HP": 115,
+      "Attack": 145,
+      "Defense": 92,
+      "Sp. Attack": 75,
+      "Sp. Defense": 86,
+      "Speed": 87
+    }
+  },
+  {
+    "id": 999,
+    "name": {
+      "english": "gimmighoul",
+      "chinese": "索财灵"
+    },
+    "type": [
+      "ghost"
+    ],
+    "base": {
+      "HP": 45,
+      "Attack": 30,
+      "Defense": 70,
+      "Sp. Attack": 75,
+      "Sp. Defense": 70,
+      "Speed": 10
+    }
+  },
+  {
+    "id": 1000,
+    "name": {
+      "english": "gholdengo",
+      "chinese": "赛富豪"
+    },
+    "type": [
+      "steel",
+      "ghost"
+    ],
+    "base": {
+      "HP": 87,
+      "Attack": 60,
+      "Defense": 95,
+      "Sp. Attack": 133,
+      "Sp. Defense": 91,
+      "Speed": 84
+    }
+  },
+  {
+    "id": 1001,
+    "name": {
+      "english": "wo-chien",
+      "chinese": "古简蜗"
+    },
+    "type": [
+      "dark",
+      "grass"
+    ],
+    "base": {
+      "HP": 85,
+      "Attack": 85,
+      "Defense": 100,
+      "Sp. Attack": 95,
+      "Sp. Defense": 135,
+      "Speed": 70
+    }
+  },
+  {
+    "id": 1002,
+    "name": {
+      "english": "chien-pao",
+      "chinese": "古剑豹"
+    },
+    "type": [
+      "dark",
+      "ice"
+    ],
+    "base": {
+      "HP": 80,
+      "Attack": 120,
+      "Defense": 80,
+      "Sp. Attack": 90,
+      "Sp. Defense": 65,
+      "Speed": 135
+    }
+  },
+  {
+    "id": 1003,
+    "name": {
+      "english": "ting-lu",
+      "chinese": "古鼎鹿"
+    },
+    "type": [
+      "dark",
+      "ground"
+    ],
+    "base": {
+      "HP": 155,
+      "Attack": 110,
+      "Defense": 125,
+      "Sp. Attack": 55,
+      "Sp. Defense": 80,
+      "Speed": 45
+    }
+  },
+  {
+    "id": 1004,
+    "name": {
+      "english": "chi-yu",
+      "chinese": "古玉鱼"
+    },
+    "type": [
+      "dark",
+      "fire"
+    ],
+    "base": {
+      "HP": 55,
+      "Attack": 80,
+      "Defense": 80,
+      "Sp. Attack": 135,
+      "Sp. Defense": 120,
+      "Speed": 100
+    }
+  },
+  {
+    "id": 1005,
+    "name": {
+      "english": "roaring-moon",
+      "chinese": "轰鸣月"
+    },
+    "type": [
+      "dragon",
+      "dark"
+    ],
+    "base": {
+      "HP": 105,
+      "Attack": 139,
+      "Defense": 71,
+      "Sp. Attack": 55,
+      "Sp. Defense": 101,
+      "Speed": 119
+    }
+  },
+  {
+    "id": 1006,
+    "name": {
+      "english": "iron-valiant",
+      "chinese": "铁武者"
+    },
+    "type": [
+      "fairy",
+      "fighting"
+    ],
+    "base": {
+      "HP": 74,
+      "Attack": 130,
+      "Defense": 90,
+      "Sp. Attack": 120,
+      "Sp. Defense": 60,
+      "Speed": 116
+    }
+  },
+  {
+    "id": 1007,
+    "name": {
+      "english": "koraidon",
+      "chinese": "故勒顿"
+    },
+    "type": [
+      "fighting",
+      "dragon"
+    ],
+    "base": {
+      "HP": 100,
+      "Attack": 135,
+      "Defense": 115,
+      "Sp. Attack": 85,
+      "Sp. Defense": 100,
+      "Speed": 135
+    }
+  },
+  {
+    "id": 1008,
+    "name": {
+      "english": "miraidon",
+      "chinese": "密勒顿"
+    },
+    "type": [
+      "electric",
+      "dragon"
+    ],
+    "base": {
+      "HP": 100,
+      "Attack": 85,
+      "Defense": 100,
+      "Sp. Attack": 135,
+      "Sp. Defense": 115,
+      "Speed": 135
+    }
+  },
+  {
+    "id": 1009,
+    "name": {
+      "english": "walking-wake",
+      "chinese": "波荡水"
+    },
+    "type": [
+      "water",
+      "dragon"
+    ],
+    "base": {
+      "HP": 99,
+      "Attack": 83,
+      "Defense": 91,
+      "Sp. Attack": 125,
+      "Sp. Defense": 83,
+      "Speed": 109
+    }
+  },
+  {
+    "id": 1010,
+    "name": {
+      "english": "iron-leaves",
+      "chinese": "铁斑叶"
+    },
+    "type": [
+      "grass",
+      "psychic"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 130,
+      "Defense": 88,
+      "Sp. Attack": 70,
+      "Sp. Defense": 108,
+      "Speed": 104
+    }
+  },
+  {
+    "id": 1011,
+    "name": {
+      "english": "dipplin",
+      "chinese": "裹蜜虫"
+    },
+    "type": [
+      "grass",
+      "dragon"
+    ],
+    "base": {
+      "HP": 80,
+      "Attack": 80,
+      "Defense": 110,
+      "Sp. Attack": 95,
+      "Sp. Defense": 80,
+      "Speed": 40
+    }
+  },
+  {
+    "id": 1012,
+    "name": {
+      "english": "poltchageist",
+      "chinese": "斯魔茶"
+    },
+    "type": [
+      "grass",
+      "ghost"
+    ],
+    "base": {
+      "HP": 40,
+      "Attack": 45,
+      "Defense": 45,
+      "Sp. Attack": 74,
+      "Sp. Defense": 54,
+      "Speed": 50
+    }
+  },
+  {
+    "id": 1013,
+    "name": {
+      "english": "sinistcha",
+      "chinese": "来悲粗茶"
+    },
+    "type": [
+      "grass",
+      "ghost"
+    ],
+    "base": {
+      "HP": 71,
+      "Attack": 60,
+      "Defense": 106,
+      "Sp. Attack": 121,
+      "Sp. Defense": 80,
+      "Speed": 70
+    }
+  },
+  {
+    "id": 1014,
+    "name": {
+      "english": "okidogi",
+      "chinese": "够赞狗"
+    },
+    "type": [
+      "poison",
+      "fighting"
+    ],
+    "base": {
+      "HP": 88,
+      "Attack": 128,
+      "Defense": 115,
+      "Sp. Attack": 58,
+      "Sp. Defense": 86,
+      "Speed": 80
+    }
+  },
+  {
+    "id": 1015,
+    "name": {
+      "english": "munkidori",
+      "chinese": "愿增猿"
+    },
+    "type": [
+      "poison",
+      "psychic"
+    ],
+    "base": {
+      "HP": 88,
+      "Attack": 75,
+      "Defense": 66,
+      "Sp. Attack": 130,
+      "Sp. Defense": 90,
+      "Speed": 106
+    }
+  },
+  {
+    "id": 1016,
+    "name": {
+      "english": "fezandipiti",
+      "chinese": "吉雉鸡"
+    },
+    "type": [
+      "poison",
+      "fairy"
+    ],
+    "base": {
+      "HP": 88,
+      "Attack": 91,
+      "Defense": 82,
+      "Sp. Attack": 70,
+      "Sp. Defense": 125,
+      "Speed": 99
+    }
+  },
+  {
+    "id": 1017,
+    "name": {
+      "english": "ogerpon",
+      "chinese": "厄诡椪"
+    },
+    "type": [
+      "grass"
+    ],
+    "base": {
+      "HP": 80,
+      "Attack": 120,
+      "Defense": 84,
+      "Sp. Attack": 60,
+      "Sp. Defense": 96,
+      "Speed": 110
+    }
+  },
+  {
+    "id": 1018,
+    "name": {
+      "english": "archaludon",
+      "chinese": "铝钢桥龙"
+    },
+    "type": [
+      "steel",
+      "dragon"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 105,
+      "Defense": 130,
+      "Sp. Attack": 125,
+      "Sp. Defense": 65,
+      "Speed": 85
+    }
+  },
+  {
+    "id": 1019,
+    "name": {
+      "english": "hydrapple",
+      "chinese": "蜜集大蛇"
+    },
+    "type": [
+      "grass",
+      "dragon"
+    ],
+    "base": {
+      "HP": 106,
+      "Attack": 80,
+      "Defense": 110,
+      "Sp. Attack": 120,
+      "Sp. Defense": 80,
+      "Speed": 44
+    }
+  },
+  {
+    "id": 1020,
+    "name": {
+      "english": "gouging-fire",
+      "chinese": "破空焰"
+    },
+    "type": [
+      "fire",
+      "dragon"
+    ],
+    "base": {
+      "HP": 105,
+      "Attack": 115,
+      "Defense": 121,
+      "Sp. Attack": 65,
+      "Sp. Defense": 93,
+      "Speed": 91
+    }
+  },
+  {
+    "id": 1021,
+    "name": {
+      "english": "raging-bolt",
+      "chinese": "猛雷鼓"
+    },
+    "type": [
+      "electric",
+      "dragon"
+    ],
+    "base": {
+      "HP": 125,
+      "Attack": 73,
+      "Defense": 91,
+      "Sp. Attack": 137,
+      "Sp. Defense": 89,
+      "Speed": 75
+    }
+  },
+  {
+    "id": 1022,
+    "name": {
+      "english": "iron-boulder",
+      "chinese": "鐵磐岩"
+    },
+    "type": [
+      "rock",
+      "psychic"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 120,
+      "Defense": 80,
+      "Sp. Attack": 68,
+      "Sp. Defense": 108,
+      "Speed": 124
+    }
+  },
+  {
+    "id": 1023,
+    "name": {
+      "english": "iron-crown",
+      "chinese": "鐵頭殼"
+    },
+    "type": [
+      "steel",
+      "psychic"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 72,
+      "Defense": 100,
+      "Sp. Attack": 122,
+      "Sp. Defense": 108,
+      "Speed": 98
+    }
+  },
+  {
+    "id": 1024,
+    "name": {
+      "english": "terapagos",
+      "chinese": "太乐巴戈斯"
+    },
+    "type": [
+      "normal"
+    ],
+    "base": {
+      "HP": 90,
+      "Attack": 65,
+      "Defense": 85,
+      "Sp. Attack": 65,
+      "Sp. Defense": 85,
+      "Speed": 60
+    }
+  },
+  {
+    "id": 1025,
+    "name": {
+      "english": "pecharunt",
+      "chinese": "桃歹郎"
+    },
+    "type": [
+      "poison",
+      "ghost"
+    ],
+    "base": {
+      "HP": 88,
+      "Attack": 88,
+      "Defense": 160,
+      "Sp. Attack": 88,
+      "Sp. Defense": 88,
+      "Speed": 88
+    }
+  }
+]

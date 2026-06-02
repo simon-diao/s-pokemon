@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>宝可梦图鉴</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0d0d1a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  padding: 12px 12px 90px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 6px 0 10px;
+  letter-spacing: 0.12em;
+  background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #a78bfa);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleFlash 2s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.6));
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  justify-content: center;
+}
+h1 small {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: rgba(200, 180, 255, 0.75);
+}
+@keyframes titleFlash {
+  0% { background-position: 0% 50%; filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.5)); }
+  50% { filter: drop-shadow(0 0 16px rgba(200, 180, 255, 0.9)); }
+  100% { background-position: 200% 50%; filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.5)); }
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  color: #888;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#search {
+  flex: 1;
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  outline: none;
+}
+#search:focus { border-color: #7c6fcd; }
+#search::placeholder { color: #555; }
+#searchBtn {
+  background: #7c6fcd;
+  border: none;
+  border-radius: 10px;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#searchBtn:active { background: #6a5eb8; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.card {
+  background: #12121f;
+  border: 1px solid #1e1e30;
+  border-radius: 12px;
+  padding: 10px 6px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.card:active { transform: scale(0.95); }
+.card:hover { border-color: #7c6fcd; }
+.card .pname { font-size: 0.65rem; color: #aaa; margin-top: 4px; }
+.card .pimg { width: 56px; height: 56px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+.card .pimg img { max-width: 100%; max-height: 100%; object-fit: contain; image-rendering: pixelated; }
+.card .pid { font-size: 0.55rem; color: #444; margin-top: 2px; }
+.empty-state { text-align: center; color: #555; padding: 40px 0; font-size: 0.85rem; }
+.load-more {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 10px;
+  padding: 12px;
+  color: #888;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: center;
+}
+.load-more:active { background: #1a1a2e; }
+.load-more.hide { display: none; }
+
+/* Detail modal */
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#modal.show { display: flex; }
+.m-card {
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.m-close {
+  position: absolute;
+  top: 10px; right: 12px;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.m-img { width: 96px; height: 96px; margin: 0 auto 8px; }
+.m-img img { max-width: 100%; max-height: 100%; object-fit: contain; image-rendering: pixelated; }
+.m-name { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 2px; }
+.m-id { font-size: 0.65rem; color: #555; margin-bottom: 10px; }
+.m-types { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+.tbadge {
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+/* Type colors */
+.t-Normal  { background: #2c3e50; color: #aaa; }
+.t-Fire    { background: #7b2d1c; color: #ff8a65; }
+.t-Water   { background: #1a3d5c; color: #74c0fc; }
+.t-Electric{ background: #4a3d00; color: #ffe066; }
+.t-Grass   { background: #1d3d1a; color: #8ce88c; }
+.t-Ice     { background: #1a3d4d; color: #a8e6cf; }
+.t-Fighting{ background: #4a1a1a; color: #ff8787; }
+.t-Poison  { background: #3d1a4a; color: #c77dff; }
+.t-Ground  { background: #4a3d0d; color: #e6c86e; }
+.t-Flying  { background: #1a2d4a; color: #94c6ff; }
+.t-Psychic { background: #4a1a3d; color: #ff9dbb; }
+.t-Bug     { background: #1d3d1d; color: #a8d68a; }
+.t-Rock    { background: #3d2d1a; color: #d4a86e; }
+.t-Ghost   { background: #1a1a3d; color: #9dbbff; }
+.t-Dragon  { background: #1a2d4a; color: #74c0fc; }
+.t-Dark    { background: #1a1a1a; color: #aaa; }
+.t-Steel   { background: #2d2d3d; color: #b0b0c0; }
+
+.m-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: left; }
+.stat-row {
+  background: #1a1a28;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.7rem;
+}
+.stat-label { color: #666; margin-bottom: 1px; }
+.stat-val { color: #fff; font-weight: 600; font-size: 0.82rem; }
+.s-HP    .stat-val { color: #ff6b6b; }
+.s-Attack .stat-val { color: #ffa94d; }
+.s-Defense .stat-val { color: #ffd43b; }
+.s-Sp.Atk  .stat-val { color: #74c0fc; }
+.s-Sp.Def  .stat-val { color: #69db7c; }
+.s-Speed   .stat-val { color: #da77ff; }
+
+/* Type matchup section */
+.m-matchup {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #2a2a40;
+  text-align: left;
+}
+.m-matchup h4 { font-size: 0.72rem; color: #888; margin-bottom: 8px; }
+.mu-list { display: flex; gap: 4px; flex-wrap: wrap; }
+.mu-tag { font-size: 0.6rem; padding: 2px 7px; border-radius: 10px; }
+.mu-super { background: #5c1f1f; color: #ff6b6b; }
+.mu-weak  { background: #1a3d2a; color: #51cf66; }
+.mu-none  { background: #1a2a4a; color: #74c0fc; }
+.mu-resist { background: #2d1a3d; color: #e599f7; }
+
+/* Evolution section */
+.m-evo {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #2a2a40;
+  text-align: left;
+}
+.m-evo h4 { font-size: 0.72rem; color: #888; margin-bottom: 8px; }
+.evo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+}
+.evo-from, .evo-to { color: #ccc; cursor: pointer; text-decoration: underline; text-decoration-color: #7c6fcd; text-underline-offset: 3px; }
+.evo-from:hover, .evo-to:hover { color: #fff; }
+.evo-arrow { color: #7c6fcd; font-size: 1rem; }
+.evo-method { color: #888; font-size: 0.7rem; margin-top: 3px; }
+.evo-both { display: flex; flex-direction: column; gap: 8px; }
+.footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba(200, 180, 255, 0.5);
+  padding: 8px 0 4px;
+  letter-spacing: 0.05em;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="width:52px"></div>
+  <h1>宝可梦图鉴 <small>ver 漆黑魅影</small></h1>
+  <div style="width:52px"></div>
+</div>
+
+<div style="position:fixed;top:10px;right:12px;z-index:100;">
+  <a href="/dark/types.html" style="display:flex;align-items:center;gap:4px;background:#12121f;border:1px solid #2a2a50;color:#888;padding:5px 10px;border-radius:8px;font-size:0.65rem;text-decoration:none;">← 相性表</a>
+</div>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="输入宝可梦名称…" autocomplete="off">
+  <button id="searchBtn">🔍 搜索</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<button class="load-more" id="loadMore" onclick="loadMore()">加载更多</button>
+
+<div id="modal">
+  <div class="m-card">
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <div class="m-img"><img id="mImg" src="" alt=""></div>
+    <div class="m-name" id="mName"></div>
+    <div class="m-id" id="mId"></div>
+    <div class="m-types" id="mTypes"></div>
+    <div class="m-stats" id="mStats"></div>
+    <div class="m-matchup" id="mMatchup"></div>
+    <div class="m-evo" id="mEvo"></div>
+  </div>
+</div>
+
+<script>
+let POKEMON = [];
+let PAGE_SIZE = 60;
+let page = 0;
+let currentList = [];
+
+const TYPES_CN = {
+  Normal:'一般', Fire:'火', Water:'水', Electric:'电', Grass:'草',
+  Ice:'冰', Fighting:'格斗', Poison:'毒', Ground:'地面', Flying:'飞行',
+  Psychic:'超能', Bug:'虫', Rock:'岩石', Ghost:'幽灵', Dragon:'龙',
+  Dark:'恶', Steel:'钢'
+};
+const TYPES = Object.keys(TYPES_CN);
+
+const TYPE_COLORS = {
+  Normal:'t-Normal', Fire:'t-Fire', Water:'t-Water', Electric:'t-Electric',
+  Grass:'t-Grass', Ice:'t-Ice', Fighting:'t-Fighting', Poison:'t-Poison',
+  Ground:'t-Ground', Flying:'t-Flying', Psychic:'t-Psychic', Bug:'t-Bug',
+  Rock:'t-Rock', Ghost:'t-Ghost', Dragon:'t-Dragon', Dark:'t-Dark', Steel:'t-Steel'
+};
+
+const N = 1, S = 2, W = 0.5, Z = 0;
+// E[attacker][defender] - 电(3)打地(8)免疫 means 地(8)打电(3)免疫
+// For DEFENSE weak/resist: use D = transpose(E), D[defender][attacker]
+const E = [
+  [N,N,N,N,N,N,N,N,N,N,N,N,W,Z,N,N,W],
+  [N,W,W,N,S,S,N,N,N,N,N,S,W,N,W,N,S],
+  [N,S,W,N,W,N,N,N,S,N,N,N,N,N,W,N,N],
+  [N,N,S,W,W,N,N,N,Z,S,N,N,N,N,W,N,N],
+  [N,W,S,N,W,N,N,W,S,W,N,W,N,N,W,N,W],
+  [N,W,W,N,S,W,N,N,S,S,N,N,N,N,S,N,W],
+  [S,N,N,N,N,S,N,W,N,W,W,S,S,Z,N,S,S],
+  [N,N,N,N,S,N,N,W,W,N,N,N,W,W,N,N,Z],
+  [N,S,N,S,W,N,N,S,N,Z,N,W,S,N,N,N,S],
+  [N,N,N,W,S,N,S,N,N,N,N,S,W,N,N,N,W],
+  [N,N,N,N,N,N,S,S,N,N,W,N,N,N,N,Z,W],
+  [N,W,N,N,S,N,W,W,N,W,S,N,N,W,N,S,W],
+  [N,S,N,N,N,S,W,N,W,S,N,S,N,N,N,N,W],
+  [Z,N,N,N,N,N,N,N,N,N,S,N,N,S,N,W,N],
+  [N,N,N,N,N,N,N,N,N,N,N,N,N,N,S,N,W],
+  [N,N,N,N,N,N,W,N,N,N,S,N,N,S,N,W,N],
+  [N,W,W,W,N,S,N,N,N,N,N,N,S,N,N,N,W],
+];
+const D = E[0].map((_, ci) => E.map(row => row[ci])); // transpose → defense matrix
+
+function typeBadge(t) {
+  return `<span class="tbadge ${TYPE_COLORS[t]}">${TYPES_CN[t] || t}</span>`;
+}
+
+function renderList(list, append = false) {
+  const grid = document.getElementById('grid');
+  if (!append) {
+    currentList = list;
+    page = 0;
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state">没有找到匹配的宝可梦</div>';
+      document.getElementById('loadMore').classList.add('hide');
+      return;
+    }
+    grid.innerHTML = '';
+  }
+
+  const start = append ? page * PAGE_SIZE : 0;
+  const end = start + PAGE_SIZE;
+  const batch = list.slice(start, end);
+  page++;
+
+  batch.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.onclick = () => showDetail(p.id);
+    div.innerHTML = `
+      <div class="pimg"><img src="img/${String(p.id).padStart(3,'0')}.png" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22><rect fill=%22%231e1e30%22 width=%2256%22 height=%2256%22/><text x=%2228%22 y=%2232%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2210%22>?</text></svg>'" alt="${p.name.chinese}"></div>
+      <div class="pname">${p.name.chinese || p.name.english}</div>
+      <div class="pid">#${String(p.id).padStart(3,'0')}</div>
+    `;
+    grid.appendChild(div);
+  });
+
+  const totalShown = page * PAGE_SIZE;
+  const loadMoreBtn = document.getElementById('loadMore');
+  if (totalShown >= list.length) {
+    loadMoreBtn.classList.add('hide');
+  } else {
+    loadMoreBtn.classList.remove('hide');
+    loadMoreBtn.textContent = `加载更多 (${totalShown}/${list.length})`;
+  }
+}
+
+function loadMore() {
+  renderList(currentList, true);
+}
+
+function doSearch() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  if (!q) {
+    renderList(POKEMON);
+    return;
+  }
+  const filtered = POKEMON.filter(p =>
+    (p.name.chinese || '').toLowerCase().includes(q) ||
+    p.name.english.toLowerCase().includes(q)
+  );
+  renderList(filtered);
+}
+
+document.getElementById('searchBtn').addEventListener('click', doSearch);
+document.getElementById('search').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+
+// Load pokedex data
+const CACHE_KEY = 'pokedex_v1';
+const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+function loadPokemon(cb) {
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) {
+    try {
+      const { data, ts } = JSON.parse(cached);
+      if (Date.now() - ts < CACHE_TTL && data.length) {
+        cb(data);
+        return;
+      }
+    } catch(e) {}
+  }
+  document.getElementById('grid').innerHTML = '<div class="empty-state">加载中…</div>';
+  fetch('pokedex_full.json')
+    .then(r => r.json())
+    .then(data => {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now() })); } catch(e) {}
+      cb(data);
+    });
+}
+
+loadPokemon(data => {
+    POKEMON = data.filter(p => p.id <= 649);
+    renderList(POKEMON);
+  });
+
+let EVO_DATA = {};
+let EVO_PRE = {}; // reverse: id → {evolves_from, method}
+fetch('evolution.json').then(r => r.json()).then(d => {
+    EVO_DATA = d;
+    // Build reverse map
+    for (const [fromId, info] of Object.entries(d)) {
+      EVO_PRE[info.evolves_to] = { from: parseInt(fromId), method: info.method };
+    }
+  });
+
+let currentP = null;
+
+function showDetail(id) {
+  const p = POKEMON.find(x => x.id === id);
+  if (!p) return;
+  currentP = p;
+
+  document.getElementById('mImg').src = `img/${String(id).padStart(3,'0')}.png`;
+  document.getElementById('mName').textContent = p.name.chinese || p.name.english;
+  document.getElementById('mId').textContent = `#${String(id).padStart(3,'0')} · ${p.name.english}`;
+  document.getElementById('mTypes').innerHTML = p.type.map(typeBadge).join('');
+  document.getElementById('mStats').innerHTML = [
+    ['HP', p.base.HP, 's-HP'],
+    ['攻击', p.base.Attack, 's-Attack'],
+    ['防御', p.base.Defense, 's-Defense'],
+    ['特攻', p.base['Sp. Attack'], 's-Sp.Atk'],
+    ['特防', p.base['Sp. Defense'], 's-Sp.Def'],
+    ['速度', p.base.Speed, 's-Speed'],
+  ].map(([label, val, cls]) => `
+    <div class="stat-row ${cls}">
+      <div class="stat-label">${label}</div>
+      <div class="stat-val">${val}</div>
+    </div>
+  `).join('');
+
+  // Type matchup for this pokemon's types
+  const pTypes = p.type;
+  const super_eff = new Set(), weak_to = new Set(), no_eff = new Set();
+
+  pTypes.forEach(pt => {
+    const ti = TYPES.indexOf(pt);
+    if (ti < 0) return;
+    for (let d = 0; d < 17; d++) {
+      if (D[ti][d] === 2) super_eff.add(TYPES[d]);
+      if (D[ti][d] === 0.5) weak_to.add(TYPES[d]);
+      if (D[ti][d] === 0) no_eff.add(TYPES[d]);
+    }
+  });
+
+  document.getElementById('mMatchup').innerHTML = `
+    <h4>属性弱点 / 抗性</h4>
+    <div class="mu-list">
+      ${[...super_eff].map(t => `<span class="mu-tag mu-super">${TYPES_CN[t] || t}</span>`).join('')}
+      ${[...weak_to].map(t => `<span class="mu-tag mu-weak">${TYPES_CN[t] || t}</span>`).join('')}
+      ${[...no_eff].map(t => `<span class="mu-tag mu-none">${TYPES_CN[t] || t}</span>`).join('')}
+    </div>
+  `;
+
+  // Evolution info (evolves FROM what → evolves TO what)
+  const mEvo = document.getElementById('mEvo');
+  const pre = EVO_PRE[id];
+  const next = EVO_DATA[String(id)];
+  const htmls = [];
+
+  if (pre) {
+    const fromP = POKEMON.find(x => x.id === pre.from);
+    if (fromP) {
+      htmls.push(`
+        <div class="evo-item">
+          <span class="evo-from" onclick="showDetail(${fromP.id})">${fromP.name.chinese || fromP.name.english}</span>
+          <span class="evo-arrow">←</span>
+          <span class="evo-to">${p.name.chinese || p.name.english}</span>
+        </div>
+        <div class="evo-method">↑ ${pre.method}</div>
+      `);
+    }
+  }
+
+  if (next) {
+    const toP = POKEMON.find(x => x.id === next.evolves_to);
+    if (toP) {
+      htmls.push(`
+        <div class="evo-item">
+          <span class="evo-from">${p.name.chinese || p.name.english}</span>
+          <span class="evo-arrow">→</span>
+          <span class="evo-to" onclick="showDetail(${toP.id})">${toP.name.chinese || toP.name.english}</span>
+        </div>
+        <div class="evo-method">↓ ${next.method}</div>
+      `);
+    }
+  }
+
+  mEvo.innerHTML = htmls.length
+    ? `<h4>进化信息</h4><div class="evo-both">${htmls.join('')}</div>`
+    : '';
+
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') closeModal();
+});
+</script>
+<p class="footer">Design by Simon Diao</p>
+</html>
