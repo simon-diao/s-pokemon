@@ -5736,7 +5736,7 @@
     "name": {
       "english": "Kirlia",
       "japanese": "キルリア",
-      "chinese": "奇鲁莉安",
+      "chinese": "感知兽",
       "french": "Kirlia"
     },
     "type": [
@@ -5757,7 +5757,7 @@
     "name": {
       "english": "Gardevoir",
       "japanese": "サーナイト",
-      "chinese": "沙奈朵",
+      "chinese": "沙奈多",
       "french": "Gardevoir"
     },
     "type": [
@@ -9527,7 +9527,7 @@
     "name": {
       "english": "Electivire",
       "japanese": "エレキブル",
-      "chinese": "电击魔兽",
+      "chinese": "电击魔",
       "french": "Élekable"
     },
     "type": [
@@ -9547,7 +9547,7 @@
     "name": {
       "english": "Magmortar",
       "japanese": "ブーバーン",
-      "chinese": "鸭嘴炎兽",
+      "chinese": "鸭嘴炎龙",
       "french": "Maganon"
     },
     "type": [
@@ -9711,7 +9711,7 @@
     "name": {
       "english": "Gallade",
       "japanese": "エルレイド",
-      "chinese": "艾路雷朵",
+      "chinese": "超能战士",
       "french": "Gallame"
     },
     "type": [
@@ -10562,7 +10562,7 @@
     "name": {
       "english": "Munna",
       "japanese": "ムンナ",
-      "chinese": "食梦梦",
+      "chinese": "梦娜",
       "french": "Munna"
     },
     "type": [
@@ -10582,7 +10582,7 @@
     "name": {
       "english": "Musharna",
       "japanese": "ムシャーナ",
-      "chinese": "梦梦蚀",
+      "chinese": "梦夏娜",
       "french": "Mushana"
     },
     "type": [
@@ -10807,7 +10807,7 @@
     "name": {
       "english": "Drilbur",
       "japanese": "モグリュー",
-      "chinese": "螺钉地鼠",
+      "chinese": "螺钉鼹鼠",
       "french": "Rototaupe"
     },
     "type": [
@@ -10827,7 +10827,7 @@
     "name": {
       "english": "Excadrill",
       "japanese": "ドリュウズ",
-      "chinese": "龙头地鼠",
+      "chinese": "刚钻鼹鼠",
       "french": "Minotaupe"
     },
     "type": [
@@ -11198,7 +11198,7 @@
     "name": {
       "english": "Petilil",
       "japanese": "チュリネ",
-      "chinese": "百合根娃娃",
+      "chinese": "郁金种子",
       "french": "Chlorobule"
     },
     "type": [
@@ -11218,7 +11218,7 @@
     "name": {
       "english": "Lilligant",
       "japanese": "ドレディア",
-      "chinese": "裙儿小姐",
+      "chinese": "百合仙子",
       "french": "Fragilady"
     },
     "type": [
@@ -11321,7 +11321,7 @@
     "name": {
       "english": "Darumaka",
       "japanese": "ダルマッカ",
-      "chinese": "火红不倒翁",
+      "chinese": "红不倒翁",
       "french": "Darumarond"
     },
     "type": [
@@ -12098,7 +12098,7 @@
     "name": {
       "english": "Frillish",
       "japanese": "プルリル",
-      "chinese": "轻飘飘",
+      "chinese": "鬼水母",
       "french": "Viskuse"
     },
     "type": [
@@ -12119,7 +12119,7 @@
     "name": {
       "english": "Jellicent",
       "japanese": "ブルンゲル",
-      "chinese": "胖嘟嘟",
+      "chinese": "水母灵",
       "french": "Moyade"
     },
     "type": [
@@ -12202,7 +12202,7 @@
     "name": {
       "english": "Ferroseed",
       "japanese": "テッシード",
-      "chinese": "种子铁球",
+      "chinese": "铁球种子",
       "french": "Grindur"
     },
     "type": [
@@ -12364,7 +12364,7 @@
     "name": {
       "english": "Elgyem",
       "japanese": "リグレー",
-      "chinese": "小灰怪",
+      "chinese": "小灰鼠",
       "french": "Lewsor"
     },
     "type": [
@@ -12384,7 +12384,7 @@
     "name": {
       "english": "Beheeyem",
       "japanese": "オーベム",
-      "chinese": "大宇怪",
+      "chinese": "围巾鼠",
       "french": "Neitram"
     },
     "type": [
@@ -12507,7 +12507,7 @@
     "name": {
       "english": "Haxorus",
       "japanese": "オノノクス",
-      "chinese": "双斧战龙",
+      "chinese": "恐惧斧龙",
       "french": "Tranchodon"
     },
     "type": [
@@ -12937,7 +12937,7 @@
     "name": {
       "english": "Deino",
       "japanese": "モノズ",
-      "chinese": "单首龙",
+      "chinese": "独头龙",
       "french": "Solochi"
     },
     "type": [
@@ -12958,7 +12958,7 @@
     "name": {
       "english": "Zweilous",
       "japanese": "ジヘッド",
-      "chinese": "双首暴龙",
+      "chinese": "双头龙",
       "french": "Diamat"
     },
     "type": [
@@ -12979,7 +12979,7 @@
     "name": {
       "english": "Hydreigon",
       "japanese": "サザンドラ",
-      "chinese": "三首恶龙",
+      "chinese": "三头龙",
       "french": "Trioxhydre"
     },
     "type": [
@@ -13021,7 +13021,7 @@
     "name": {
       "english": "Volcarona",
       "japanese": "ウルガモス",
-      "chinese": "火神蛾",
+      "chinese": "日冕蛾",
       "french": "Pyrax"
     },
     "type": [

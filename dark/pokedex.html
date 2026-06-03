@@ -291,8 +291,30 @@ let PAGE_SIZE = 60;
 let page = 0;
 let currentList = [];
 const SEARCH_ALIASES = {
-  '达摩': ['火红不倒翁', 'darumaka'],
-  '达摩娃娃': ['火红不倒翁', 'darumaka'],
+  '达摩': ['红不倒翁', '火红不倒翁', 'darumaka'],
+  '达摩娃娃': ['红不倒翁', '火红不倒翁', 'darumaka'],
+  '火红不倒翁': ['红不倒翁', 'darumaka'],
+  '食梦梦': ['梦娜', 'munna'],
+  '梦梦蚀': ['梦夏娜', 'musharna'],
+  '奇鲁莉安': ['感知兽', 'kirlia'],
+  '沙奈朵': ['沙奈多', 'gardevoir'],
+  '艾路雷朵': ['超能战士', 'gallade'],
+  '螺钉地鼠': ['螺钉鼹鼠', 'drilbur'],
+  '龙头地鼠': ['刚钻鼹鼠', 'excadrill'],
+  '百合根娃娃': ['郁金种子', 'petilil'],
+  '裙儿小姐': ['百合仙子', 'lilligant'],
+  '轻飘飘': ['鬼水母', 'frillish'],
+  '胖嘟嘟': ['水母灵', 'jellicent'],
+  '种子铁球': ['铁球种子', 'ferroseed'],
+  '小灰怪': ['小灰鼠', 'elgyem'],
+  '大宇怪': ['围巾鼠', 'beheeyem'],
+  '双斧战龙': ['恐惧斧龙', 'haxorus'],
+  '单首龙': ['独头龙', 'deino'],
+  '双首暴龙': ['双头龙', 'zweilous'],
+  '三首恶龙': ['三头龙', 'hydreigon'],
+  '火神蛾': ['日冕蛾', 'volcarona'],
+  '电击魔兽': ['电击魔', 'electivire'],
+  '鸭嘴炎兽': ['鸭嘴炎龙', 'magmortar'],
 };
 
 const TYPES_CN = {
@@ -407,7 +429,7 @@ document.getElementById('search').addEventListener('keydown', e => {
 
 // Load pokedex data
 // Bump this version whenever pokedex_full.json content changes.
-const POKEDEX_CACHE_VERSION = 'v2';
+const POKEDEX_CACHE_VERSION = 'v3';
 const CACHE_KEY = `pokedex_${POKEDEX_CACHE_VERSION}`;
 const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days
 
