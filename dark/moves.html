@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>宝可梦招式表</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(96, 165, 250, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(244, 114, 182, 0.14), transparent 28%),
+    #0c0c16;
+  color: #e5e7eb;
+  min-height: 100vh;
+  padding: 12px 12px 90px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 6px 0 10px;
+  letter-spacing: 0.12em;
+  background: linear-gradient(90deg, #f472b6, #60a5fa, #34d399, #f472b6);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleFlash 2.4s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.45));
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+h1 small {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: rgba(226, 232, 240, 0.75);
+}
+@keyframes titleFlash {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.nav {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(18,18,31,0.96);
+  border: 1px solid #2a2a50;
+  color: #888;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  text-decoration: none;
+}
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#search {
+  flex: 1;
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  outline: none;
+}
+#search:focus { border-color: #60a5fa; }
+#search::placeholder { color: #555; }
+#searchBtn {
+  background: linear-gradient(135deg, #2563eb, #ec4899);
+  border: none;
+  border-radius: 10px;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #6b7280;
+  font-size: 0.72rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.card {
+  background: rgba(18,18,31,0.96);
+  border: 1px solid #1e1e30;
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.card:active { transform: scale(0.98); }
+.card:hover { border-color: #60a5fa; }
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.move-name { font-size: 0.9rem; color: #fff; font-weight: 600; line-height: 1.2; }
+.move-en { font-size: 0.63rem; color: #6b7280; margin-top: 2px; }
+.move-id {
+  font-size: 0.6rem;
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.move-id-prefix {
+  color: #60a5fa;
+  opacity: 0.72;
+  margin-right: 3px;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge {
+  font-size: 0.65rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.cat-物理 { background: #3f1d1d; color: #fca5a5; }
+.cat-特殊 { background: #172554; color: #93c5fd; }
+.cat-变化 { background: #1f2937; color: #cbd5e1; }
+.t-Normal  { background: #2c3e50; color: #cbd5e1; }
+.t-Fire    { background: #7b2d1c; color: #fdba74; }
+.t-Water   { background: #1a3d5c; color: #7dd3fc; }
+.t-Electric{ background: #4a3d00; color: #fde047; }
+.t-Grass   { background: #1d3d1a; color: #86efac; }
+.t-Ice     { background: #1a3d4d; color: #bae6fd; }
+.t-Fighting{ background: #4a1a1a; color: #fca5a5; }
+.t-Poison  { background: #3d1a4a; color: #d8b4fe; }
+.t-Ground  { background: #4a3d0d; color: #fcd34d; }
+.t-Flying  { background: #1a2d4a; color: #bfdbfe; }
+.t-Psychic { background: #4a1a3d; color: #f9a8d4; }
+.t-Bug     { background: #1d3d1d; color: #bef264; }
+.t-Rock    { background: #3d2d1a; color: #fdba74; }
+.t-Ghost   { background: #1a1a3d; color: #c4b5fd; }
+.t-Dragon  { background: #1a2d4a; color: #93c5fd; }
+.t-Dark    { background: #1a1a1a; color: #d1d5db; }
+.t-Steel   { background: #2d2d3d; color: #cbd5e1; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.stat {
+  background: #171726;
+  border-radius: 10px;
+  padding: 7px 8px;
+  text-align: center;
+}
+.stat-label { color: #6b7280; font-size: 0.6rem; margin-bottom: 3px; }
+.stat-value { color: #fff; font-size: 0.78rem; font-weight: 600; }
+.desc {
+  color: #9ca3af;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  margin-top: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #555;
+  padding: 40px 0;
+  font-size: 0.85rem;
+}
+.load-more {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 10px;
+  padding: 12px;
+  color: #888;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: center;
+}
+.load-more.hide { display: none; }
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#modal.show { display: flex; }
+.m-card {
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  border-radius: 18px;
+  padding: 18px;
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.m-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.m-name { font-size: 1rem; color: #fff; font-weight: 700; margin-bottom: 2px; }
+.m-sub { font-size: 0.7rem; color: #6b7280; margin-bottom: 12px; }
+.m-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid #25253d; }
+.m-section h4 { font-size: 0.72rem; color: #9ca3af; margin-bottom: 8px; letter-spacing: 0.04em; }
+.m-ids {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.m-id-box, .m-stat-row {
+  background: #171726;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.m-id-label, .m-stat-label { color: #6b7280; font-size: 0.62rem; margin-bottom: 3px; }
+.m-id-value, .m-stat-value { color: #fff; font-size: 0.82rem; font-weight: 600; }
+.m-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.m-desc {
+  background: #171726;
+  border-radius: 12px;
+  padding: 12px;
+  color: #d1d5db;
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+.footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba(200, 180, 255, 0.4);
+  padding: 8px 0 4px;
+  letter-spacing: 0.05em;
+}
+@media (max-width: 360px) {
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="./types.html">← 相性表</a>
+  <a href="./pokedex.html">图鉴表 →</a>
+</div>
+
+<h1>宝可梦招式表 <small>ver 漆黑魅影</small></h1>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="名称 / 英文 / 属性 / 十进制 / 0x十六进制" autocomplete="off">
+  <button id="searchBtn">🔍 搜索</button>
+</div>
+
+<div class="meta-bar">
+  <span id="countText">载入中…</span>
+  <span>支持按名称、属性、编号搜索</span>
+</div>
+
+<div class="grid" id="grid"></div>
+<button class="load-more" id="loadMore" onclick="loadMore()">加载更多</button>
+
+<div id="modal">
+  <div class="m-card">
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <div class="m-name" id="mName"></div>
+    <div class="m-sub" id="mSub"></div>
+    <div class="badges" id="mBadges"></div>
+
+    <div class="m-section">
+      <h4>编号</h4>
+      <div class="m-ids" id="mIds"></div>
+    </div>
+
+    <div class="m-section">
+      <h4>基础数据</h4>
+      <div class="m-stats" id="mStats"></div>
+    </div>
+
+    <div class="m-section">
+      <h4>招式描述</h4>
+      <div class="m-desc" id="mDesc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let MOVES = [];
+let currentList = [];
+let page = 0;
+const PAGE_SIZE = 40;
+
+const TYPE_CN = {
+  Normal:'一般', Fire:'火', Water:'水', Electric:'电', Grass:'草',
+  Ice:'冰', Fighting:'格斗', Poison:'毒', Ground:'地面', Flying:'飞行',
+  Psychic:'超能', Bug:'虫', Rock:'岩石', Ghost:'幽灵', Dragon:'龙',
+  Dark:'恶', Steel:'钢'
+};
+const TYPE_CLASS = Object.fromEntries(Object.keys(TYPE_CN).map(t => [t, `t-${t}`]));
+
+function statValue(v) {
+  return v === null || v === undefined || v === '' ? '—' : v;
+}
+
+function typeBadge(type) {
+  return `<span class="badge ${TYPE_CLASS[type] || ''}">${TYPE_CN[type] || type}</span>`;
+}
+
+function categoryBadge(category) {
+  return `<span class="badge cat-${category}">${category}</span>`;
+}
+
+function renderList(list, append = false) {
+  const grid = document.getElementById('grid');
+  if (!append) {
+    currentList = list;
+    page = 0;
+    grid.innerHTML = '';
+    document.getElementById('countText').textContent = `共 ${list.length} 个招式`;
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state">没有找到匹配的招式</div>';
+      document.getElementById('loadMore').classList.add('hide');
+      return;
+    }
+  }
+
+  const start = append ? page * PAGE_SIZE : 0;
+  const end = start + PAGE_SIZE;
+  const batch = list.slice(start, end);
+  page++;
+
+  batch.forEach(move => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.onclick = () => showDetail(move.id);
+    div.innerHTML = `
+      <div class="card-head">
+        <div>
+          <div class="move-name">${move.name.chinese}</div>
+          <div class="move-en">${move.name.english}</div>
+        </div>
+        <div class="move-id"><span class="move-id-prefix">HEX</span>${move.hexIdText || move.hexId.replace(/^0x/i, '')}</div>
+      </div>
+      <div class="badges">
+        ${typeBadge(move.type)}
+        ${categoryBadge(move.category)}
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">威力</div><div class="stat-value">${statValue(move.power)}</div></div>
+        <div class="stat"><div class="stat-label">命中</div><div class="stat-value">${statValue(move.accuracy)}</div></div>
+        <div class="stat"><div class="stat-label">PP</div><div class="stat-value">${statValue(move.pp)}</div></div>
+      </div>
+      <div class="desc">${move.description || '暂无描述'}</div>
+    `;
+    grid.appendChild(div);
+  });
+
+  const shown = Math.min(page * PAGE_SIZE, list.length);
+  const btn = document.getElementById('loadMore');
+  if (shown >= list.length) {
+    btn.classList.add('hide');
+  } else {
+    btn.classList.remove('hide');
+    btn.textContent = `加载更多 (${shown}/${list.length})`;
+  }
+}
+
+function normalizeQuery(text) {
+  return String(text || '').trim().toLowerCase();
+}
+
+function doSearch() {
+  const q = normalizeQuery(document.getElementById('search').value);
+  if (!q) {
+    renderList(MOVES);
+    return;
+  }
+
+  const compactQ = q.replace(/^0x/, '').replace(/\s+/g, '');
+  const filtered = MOVES.filter(move => {
+    const fields = [
+      move.name.chinese,
+      move.name.english,
+      move.name.japanese,
+      move.type,
+      TYPE_CN[move.type] || '',
+      move.category,
+      move.description,
+      String(move.id),
+      move.hexId,
+      move.hexIdText || '',
+      move.hexId.replace(/^0x/i, '')
+    ].map(normalizeQuery);
+
+    return fields.some(field => field.includes(q) || field.includes(compactQ));
+  });
+  renderList(filtered);
+}
+
+function loadMore() {
+  renderList(currentList, true);
+}
+
+function showDetail(id) {
+  const move = MOVES.find(item => item.id === id);
+  if (!move) return;
+  document.getElementById('mName').textContent = move.name.chinese;
+  document.getElementById('mSub').textContent = `${move.name.english} · ${move.name.japanese}`;
+  document.getElementById('mBadges').innerHTML = `${typeBadge(move.type)}${categoryBadge(move.category)}`;
+  document.getElementById('mIds').innerHTML = `
+    <div class="m-id-box"><div class="m-id-label">十进制编号</div><div class="m-id-value">${move.id}</div></div>
+    <div class="m-id-box"><div class="m-id-label">16进制编号</div><div class="m-id-value">HEX ${move.hexIdText || move.hexId.replace(/^0x/i, '')}</div></div>
+  `;
+  document.getElementById('mStats').innerHTML = `
+    <div class="m-stat-row"><div class="m-stat-label">威力</div><div class="m-stat-value">${statValue(move.power)}</div></div>
+    <div class="m-stat-row"><div class="m-stat-label">命中</div><div class="m-stat-value">${statValue(move.accuracy)}</div></div>
+    <div class="m-stat-row"><div class="m-stat-label">PP</div><div class="m-stat-value">${statValue(move.pp)}</div></div>
+    <div class="m-stat-row"><div class="m-stat-label">技能属性</div><div class="m-stat-value">${TYPE_CN[move.type] || move.type}</div></div>
+  `;
+  document.getElementById('mDesc').textContent = move.description || '暂无描述';
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+document.getElementById('searchBtn').addEventListener('click', doSearch);
+document.getElementById('search').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') closeModal();
+});
+
+const MOVES_CACHE_VERSION = 'v2';
+const CACHE_KEY = `moves_${MOVES_CACHE_VERSION}`;
+const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+
+function loadMoves(cb) {
+  const cached = localStorage.getItem(CACHE_KEY);
+  if (cached) {
+    try {
+      const { data, ts } = JSON.parse(cached);
+      if (Date.now() - ts < CACHE_TTL && Array.isArray(data) && data.length) {
+        cb(data);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById('grid').innerHTML = '<div class="empty-state">加载中…</div>';
+  fetch('moves.json')
+    .then(r => r.json())
+    .then(data => {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now() })); } catch (e) {}
+      cb(data);
+    });
+}
+
+loadMoves(data => {
+  MOVES = data.sort((a, b) => a.id - b.id);
+  renderList(MOVES);
+});
+</script>
+
+<p class="footer">Design by Simon Diao</p>
+
+</body>
+</html>
