@@ -67,6 +67,27 @@ h1 small {
   gap: 8px;
   margin-bottom: 12px;
 }
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: #12121f;
+  border: 1px solid #2a2a50;
+  color: #888;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.filter-btn.active {
+  border-color: #7c6fcd;
+  color: #fff;
+  background: rgba(124, 111, 205, 0.16);
+}
 #search {
   flex: 1;
   background: #12121f;
@@ -111,6 +132,27 @@ h1 small {
 .card .pimg { width: 56px; height: 56px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
 .card .pimg img { max-width: 100%; max-height: 100%; object-fit: contain; image-rendering: pixelated; }
 .card .pid { font-size: 0.55rem; color: #444; margin-top: 2px; }
+.card .ptag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.54rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+.ptag-legendary {
+  background: rgba(244, 114, 182, 0.12);
+  border-color: rgba(244, 114, 182, 0.28);
+  color: #f9a8d4;
+}
+.ptag-pseudo {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #93c5fd;
+}
 .empty-state { text-align: center; color: #555; padding: 40px 0; font-size: 0.85rem; }
 .load-more {
   display: block;
@@ -243,6 +285,34 @@ h1 small {
 .evo-arrow { color: #7c6fcd; font-size: 1rem; }
 .evo-method { color: #888; font-size: 0.7rem; margin-top: 3px; }
 .evo-both { display: flex; flex-direction: column; gap: 8px; }
+.m-obtain {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #2a2a40;
+  text-align: left;
+}
+.m-obtain h4 { font-size: 0.72rem; color: #888; margin-bottom: 8px; }
+.obtain-grid {
+  display: grid;
+  gap: 8px;
+}
+.obtain-row {
+  background: #1a1a28;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.obtain-label {
+  color: #666;
+  font-size: 0.64rem;
+  margin-bottom: 3px;
+}
+.obtain-value {
+  color: #ddd;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.obtain-value.is-placeholder { color: #777; }
 .footer {
   text-align: center;
   font-size: 0.7rem;
@@ -270,6 +340,12 @@ h1 small {
   <button id="searchBtn">🔍 搜索</button>
 </div>
 
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-filter="all">全部</button>
+  <button class="filter-btn" data-filter="legendary">神兽</button>
+  <button class="filter-btn" data-filter="pseudo_legendary">准神</button>
+</div>
+
 <div class="grid" id="grid"></div>
 <button class="load-more" id="loadMore" onclick="loadMore()">加载更多</button>
 
@@ -283,14 +359,17 @@ h1 small {
     <div class="m-stats" id="mStats"></div>
     <div class="m-matchup" id="mMatchup"></div>
     <div class="m-evo" id="mEvo"></div>
+    <div class="m-obtain" id="mObtain"></div>
   </div>
 </div>
 
 <script>
 let POKEMON = [];
+let META = {};
 let PAGE_SIZE = 60;
 let page = 0;
 let currentList = [];
+let currentFilter = 'all';
 const SEARCH_ALIASES = {
   '达摩': ['红不倒翁', '火红不倒翁', 'darumaka'],
   '达摩娃娃': ['红不倒翁', '火红不倒翁', 'darumaka'],
@@ -334,8 +413,6 @@ const TYPE_COLORS = {
 };
 
 const N = 1, S = 2, W = 0.5, Z = 0;
-// E[attacker][defender] - 电(3)打地(8)免疫 means 地(8)打电(3)免疫
-// For DEFENSE weak/resist: use D = transpose(E), D[defender][attacker]
 const E = [
   [N,N,N,N,N,N,N,N,N,N,N,N,W,Z,N,N,W],
   [N,W,W,N,S,S,N,N,N,N,N,S,W,N,W,N,S],
@@ -355,10 +432,28 @@ const E = [
   [N,N,N,N,N,N,W,N,N,N,S,N,N,S,N,W,N],
   [N,W,W,W,N,S,N,N,N,N,N,N,S,N,N,N,W],
 ];
-const D = E[0].map((_, ci) => E.map(row => row[ci])); // transpose → defense matrix
+const D = E[0].map((_, ci) => E.map(row => row[ci]));
 
 function typeBadge(t) {
   return `<span class="tbadge ${TYPE_COLORS[t]}">${TYPES_CN[t] || t}</span>`;
+}
+
+function getMeta(id) {
+  return META[String(id)] || null;
+}
+
+function getCategoryLabel(category) {
+  if (category === 'legendary') return '神兽';
+  if (category === 'pseudo_legendary') return '准神';
+  return '';
+}
+
+function getCardTagHtml(p) {
+  const meta = getMeta(p.id);
+  if (!meta?.category) return '';
+  if (meta.category === 'legendary') return '<div class="ptag ptag-legendary">神兽</div>';
+  if (meta.category === 'pseudo_legendary') return '<div class="ptag ptag-pseudo">准神</div>';
+  return '';
 }
 
 function renderList(list, append = false) {
@@ -387,6 +482,7 @@ function renderList(list, append = false) {
       <div class="pimg"><img src="img/${String(p.id).padStart(3,'0')}.png" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22><rect fill=%22%231e1e30%22 width=%2256%22 height=%2256%22/><text x=%2228%22 y=%2232%22 text-anchor=%22middle%22 fill=%22%23555%22 font-size=%2210%22>?</text></svg>'" alt="${p.name.chinese}"></div>
       <div class="pname">${p.name.chinese || p.name.english}</div>
       <div class="pid">#${String(p.id).padStart(3,'0')}</div>
+      ${getCardTagHtml(p)}
     `;
     grid.appendChild(div);
   });
@@ -405,14 +501,10 @@ function loadMore() {
   renderList(currentList, true);
 }
 
-function doSearch() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  if (!q) {
-    renderList(POKEMON);
-    return;
-  }
+function matchesKeyword(p, q) {
+  if (!q) return true;
   const aliasTerms = SEARCH_ALIASES[q] || [];
-  const filtered = POKEMON.filter(p =>
+  return (
     (p.name.chinese || '').toLowerCase().includes(q) ||
     p.name.english.toLowerCase().includes(q) ||
     aliasTerms.some(term =>
@@ -420,19 +512,40 @@ function doSearch() {
       p.name.english.toLowerCase().includes(term)
     )
   );
+}
+
+function matchesFilter(p) {
+  if (currentFilter === 'all') return true;
+  return getMeta(p.id)?.category === currentFilter;
+}
+
+function applyFilters() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const filtered = POKEMON.filter(p => matchesFilter(p) && matchesKeyword(p, q));
   renderList(filtered);
 }
 
-document.getElementById('searchBtn').addEventListener('click', doSearch);
+function setFilter(nextFilter) {
+  currentFilter = nextFilter;
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === nextFilter);
+  });
+  applyFilters();
+}
+
+document.getElementById('searchBtn').addEventListener('click', applyFilters);
 document.getElementById('search').addEventListener('keydown', e => {
-  if (e.key === 'Enter') doSearch();
+  if (e.key === 'Enter') applyFilters();
+});
+document.getElementById('filterBar').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  setFilter(btn.dataset.filter);
 });
 
-// Load pokedex data
-// Bump this version whenever pokedex_full.json content changes.
 const POKEDEX_CACHE_VERSION = 'v3';
 const CACHE_KEY = `pokedex_${POKEDEX_CACHE_VERSION}`;
-const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days
+const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
 
 function loadPokemon(cb) {
   const cached = localStorage.getItem(CACHE_KEY);
@@ -443,42 +556,80 @@ function loadPokemon(cb) {
         cb(data);
         return;
       }
-    } catch(e) {}
+    } catch (e) {}
   }
   document.getElementById('grid').innerHTML = '<div class="empty-state">加载中…</div>';
   fetch('pokedex_full.json')
     .then(r => r.json())
     .then(data => {
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now() })); } catch(e) {}
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now() }));
+      } catch (e) {}
       cb(data);
     });
 }
 
 loadPokemon(data => {
-    POKEMON = data.filter(p => p.id <= 649);
-    renderList(POKEMON);
+  POKEMON = data.filter(p => p.id <= 649);
+  applyFilters();
+});
+
+fetch('pokedex_dark_meta.json')
+  .then(r => r.json())
+  .then(data => {
+    META = data || {};
+    applyFilters();
+  })
+  .catch(() => {
+    META = {};
+    applyFilters();
   });
 
 let EVO_DATA = {};
-let EVO_PRE = {}; // reverse: id → {evolves_from, method}
+let EVO_PRE = {};
 fetch('evolution.json').then(r => r.json()).then(d => {
-    EVO_DATA = d;
-    // Build reverse map
-    for (const [fromId, info] of Object.entries(d)) {
-      EVO_PRE[info.evolves_to] = { from: parseInt(fromId), method: info.method };
-    }
-  });
+  EVO_DATA = d;
+  for (const [fromId, info] of Object.entries(d)) {
+    EVO_PRE[info.evolves_to] = { from: parseInt(fromId, 10), method: info.method };
+  }
+});
 
 let currentP = null;
+
+function renderObtainField(label, value, placeholder = '待补充') {
+  const text = value || placeholder;
+  const cls = value ? '' : ' is-placeholder';
+  return `
+    <div class="obtain-row">
+      <div class="obtain-label">${label}</div>
+      <div class="obtain-value${cls}">${text}</div>
+    </div>
+  `;
+}
+
+function renderObtainSection(meta) {
+  if (!meta?.category) return '';
+  return `
+    <h4>获取方式</h4>
+    <div class="obtain-grid">
+      ${renderObtainField('分类', getCategoryLabel(meta.category))}
+      ${renderObtainField('是否可获得', meta.obtainable === undefined ? '' : (meta.obtainable ? '可获得' : '当前版本不可直接获得'))}
+      ${renderObtainField('获取地点', meta.obtainLocation)}
+      ${renderObtainField('前置条件', meta.obtainRequirements)}
+      ${renderObtainField('详细流程', meta.obtainMethod)}
+      ${renderObtainField('备注', meta.obtainNotes)}
+    </div>
+  `;
+}
 
 function showDetail(id) {
   const p = POKEMON.find(x => x.id === id);
   if (!p) return;
   currentP = p;
 
-  document.getElementById('mImg').src = `img/${String(id).padStart(3,'0')}.png`;
+  document.getElementById('mImg').src = `img/${String(id).padStart(3, '0')}.png`;
   document.getElementById('mName').textContent = p.name.chinese || p.name.english;
-  document.getElementById('mId').textContent = `#${String(id).padStart(3,'0')} · ${p.name.english}`;
+  document.getElementById('mId').textContent = `#${String(id).padStart(3, '0')} · ${p.name.english}`;
   document.getElementById('mTypes').innerHTML = p.type.map(typeBadge).join('');
   document.getElementById('mStats').innerHTML = [
     ['HP', p.base.HP, 's-HP'],
@@ -494,9 +645,10 @@ function showDetail(id) {
     </div>
   `).join('');
 
-  // Type matchup for this pokemon's types
   const pTypes = p.type;
-  const super_eff = new Set(), weak_to = new Set(), no_eff = new Set();
+  const super_eff = new Set();
+  const weak_to = new Set();
+  const no_eff = new Set();
 
   pTypes.forEach(pt => {
     const ti = TYPES.indexOf(pt);
@@ -517,8 +669,8 @@ function showDetail(id) {
     </div>
   `;
 
-  // Evolution info (evolves FROM what → evolves TO what)
   const mEvo = document.getElementById('mEvo');
+  const mObtain = document.getElementById('mObtain');
   const pre = EVO_PRE[id];
   const next = EVO_DATA[String(id)];
   const htmls = [];
@@ -554,6 +706,9 @@ function showDetail(id) {
   mEvo.innerHTML = htmls.length
     ? `<h4>进化信息</h4><div class="evo-both">${htmls.join('')}</div>`
     : '';
+
+  const meta = getMeta(id);
+  mObtain.innerHTML = meta ? renderObtainSection(meta) : '';
 
   document.getElementById('modal').classList.add('show');
 }

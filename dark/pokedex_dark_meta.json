@@ -1,0 +1,530 @@
+{
+  "144": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "113号道路的寒冰小径深处洞穴",
+    "obtainRequirements": "一周目可抓，需要会怪力术",
+    "obtainMethod": "从113号道路洞口进入寒冰小径，用怪力推开右侧挡路石头，继续深入洞穴即可遇到 40 级急冻鸟。",
+    "obtainNotes": "攻略源一致指向寒冰小径，不是随机遭遇。"
+  },
+  "145": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "流星瀑布最深处洞穴",
+    "obtainRequirements": "一周目可抓，需能进入流星瀑布深处",
+    "obtainMethod": "前往流星瀑布最深处，看到额外洞穴后直接进入，即可遇到 40 级闪电鸟。",
+    "obtainNotes": "4399 还补充为原版拿技能机 02“龙爪”的位置。"
+  },
+  "146": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "冠军之路二层右上角洞穴",
+    "obtainRequirements": "一周目可抓，需要怪力和碎岩",
+    "obtainMethod": "进入冠军之路二层后去右上角，使用怪力和碎岩进入隐藏洞穴，即可遇到 40 级火焰鸟。",
+    "obtainNotes": "位置非常固定，属于冠军之路隐藏点。"
+  },
+  "147": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过迷你龙系起步培养",
+    "obtainRequirements": "通常需要推进到后期地图并拿到更高阶钓竿或进入高阶水域区域",
+    "obtainMethod": "优先以迷你龙或哈克龙为目标进行捕捉。先解决捕获点，再用学习装置或高经验野区快速练级，哈克龙到 Lv.55 可进化为快龙。",
+    "obtainNotes": "准神路线里最典型的一条。若直接遇到哈克龙，可明显缩短养成时间。"
+  },
+  "148": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过迷你龙系起步培养",
+    "obtainRequirements": "通常需要推进到后期地图并拿到更高阶钓竿或进入高阶水域区域",
+    "obtainMethod": "若先抓到迷你龙，升到 Lv.30 可进化为哈克龙；之后继续练到 Lv.55 进化为快龙。",
+    "obtainNotes": "哈克龙本身也是很好的中转形态，先成型再冲最终进化更稳。"
+  },
+  "149": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过迷你龙系起步培养",
+    "obtainRequirements": "通常需要推进到后期地图并拿到更高阶钓竿或进入高阶水域区域",
+    "obtainMethod": "核心思路不是等快龙本体，而是先锁定迷你龙/哈克龙系。完成捕捉后集中刷经验，哈克龙 Lv.55 进化为快龙即可成型。",
+    "obtainNotes": "建议配合电磁波、催眠术或黑色目光等控制技能提高捕获稳定性。"
+  },
+  "150": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "120号道路的沉寂之窟",
+    "obtainRequirements": "二周目；先去武斗镇石之洞窟和男子对话，选择“否”拿到破坏因子",
+    "obtainMethod": "二周目先进入武斗镇石之洞窟，走之前被大石头挡住的路，与男子对话选“否”获得破坏因子；再飞往茵郁市，向右到 120 号道路，冲浪进入沉寂之窟深处，遇到 80 级超梦。",
+    "obtainNotes": "抓完后那名男子还会再次出现。"
+  },
+  "151": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "世界边缘",
+    "obtainRequirements": "对战开拓区拿满 7 个金象徽，与亚希达对话拿到古老的海图",
+    "obtainMethod": "先在对战开拓区收集全部 7 个金象徽，再与亚希达对话获得古老的海图，之后坐船前往世界边缘即可抓梦幻。",
+    "obtainNotes": "这是 5.0EX 里比较典型的高完成度奖励神兽。"
+  },
+  "243": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "新紫堇的神之领域",
+    "obtainRequirements": "一周目；打败千里后去找铁旋拿新紫堇钥匙",
+    "obtainMethod": "从紫堇市往下走，冲浪进入新紫堇；在拿到新紫堇钥匙后一路向上进入神之领域，即可遇到 40 级雷公。",
+    "obtainNotes": "不是二周目内容，一周目就能抓。"
+  },
+  "244": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "112号道路热焰小径左上角深处洞穴",
+    "obtainRequirements": "一周目；打败釜炎镇道馆后可用怪力术",
+    "obtainMethod": "来到热焰小径，用怪力推开左边的大石头，往左上深入，经过门口可捡猛毒素的洞穴后即可遇到 40 级炎帝。",
+    "obtainNotes": "同区域还可以顺手拿火之石。"
+  },
+  "245": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "彩幽市瀑布下的小洞",
+    "obtainRequirements": "一周目；需要从 128 号水路冲浪到彩幽市",
+    "obtainMethod": "从 128 号水路冲浪到彩幽市，在瀑布下方找到隐藏小洞，进入即可遇到 40 级水君。",
+    "obtainNotes": "这是一周目最早能拿到的一级神之一。"
+  },
+  "246": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过幼基拉斯系起步培养",
+    "obtainRequirements": "一般要进入后期洞穴、山地区域或版本专属隐藏点",
+    "obtainMethod": "先抓幼基拉斯，Lv.30 进化为沙基拉斯，Lv.55 再进化为班基拉斯。抓到低阶形态后优先补足地面/岩石系打点，练级效率会更高。",
+    "obtainNotes": "幼基拉斯成长慢但终点很强，建议带经验分配道具一路养上去。"
+  },
+  "247": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过幼基拉斯系起步培养",
+    "obtainRequirements": "一般要进入后期洞穴、山地区域或版本专属隐藏点",
+    "obtainMethod": "若已拿到幼基拉斯，升到 Lv.30 就会进化成沙基拉斯；继续练到 Lv.55 可完成最终进化。",
+    "obtainNotes": "沙基拉斯阶段战力已经够用，可以边推图边补等级。"
+  },
+  "248": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过幼基拉斯系起步培养",
+    "obtainRequirements": "一般要进入后期洞穴、山地区域或版本专属隐藏点",
+    "obtainMethod": "班基拉斯一般通过幼基拉斯家族培养获得，不建议等待本体。先确保抓到幼基拉斯，再稳定练到 Lv.55 完成进化。",
+    "obtainNotes": "成型后推塔、清图和打多数定点都很强。"
+  },
+  "249": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "绿萌镇卡绿隧道外瀑布上的神之领域右侧洞穴",
+    "obtainRequirements": "二周目，打赢丰缘四天王和冠军后开启",
+    "obtainMethod": "飞去绿萌镇，进入卡绿隧道，从隧道下方小洞冲浪出来，再攀瀑进入神之领域；继续往上攀瀑后有左右两个洞，右边洞穴是 70 级洛奇亚。",
+    "obtainNotes": "9game 与 RPG 手游网一致。"
+  },
+  "250": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "绿萌镇卡绿隧道外瀑布上的神之领域左侧洞穴",
+    "obtainRequirements": "二周目，打赢丰缘四天王和冠军后开启",
+    "obtainMethod": "路线与洛奇亚相同：从绿萌镇卡绿隧道下方小洞冲浪出来，攀瀑进入神之领域，再上瀑布后进入左侧洞穴，可抓 70 级凤王。",
+    "obtainNotes": "同一张图左右分洞，左凤王右洛奇亚。"
+  },
+  "251": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "橙华市右侧橙华森林湖中心森林",
+    "obtainRequirements": "三周目",
+    "obtainMethod": "三周目时前往橙华市右边的橙华森林，此时中间道路会开放；进入湖中心的森林区域后即可遇到 30 级雪拉比。",
+    "obtainNotes": "老攻略把它列在三周目神兽。"
+  },
+  "371": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过宝贝龙系起步培养",
+    "obtainRequirements": "通常需要解锁后期洞穴深层、瀑布路段或版本隐藏区域",
+    "obtainMethod": "先抓宝贝龙，Lv.30 进化为甲壳龙，Lv.50 进化为暴飞龙。优先保留一只能稳定吃经验的前排带练。",
+    "obtainNotes": "宝贝龙线的最终成型速度比部分快准神更友好。"
+  },
+  "372": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过宝贝龙系起步培养",
+    "obtainRequirements": "通常需要解锁后期洞穴深层、瀑布路段或版本隐藏区域",
+    "obtainMethod": "宝贝龙升到 Lv.30 后进化为甲壳龙；继续刷到 Lv.50 即可转为暴飞龙。",
+    "obtainNotes": "甲壳龙阶段即可开始规划最终飞龙队位。"
+  },
+  "373": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过宝贝龙系起步培养",
+    "obtainRequirements": "通常需要解锁后期洞穴深层、瀑布路段或版本隐藏区域",
+    "obtainMethod": "暴飞龙通常通过宝贝龙路线培养完成。抓到宝贝龙后连升两段，甲壳龙 Lv.50 即可进化成暴飞龙。",
+    "obtainNotes": "如果你打算组飞龙核心，这条线优先级很高。"
+  },
+  "374": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过铁哑铃系起步培养",
+    "obtainRequirements": "多见于后期赠送、定点遭遇或高阶隐藏区域",
+    "obtainMethod": "铁哑铃升到 Lv.20 进化为金属怪，再到 Lv.45 进化为巨金怪。拿到后优先补练，避免长期卡在低速低打点期。",
+    "obtainNotes": "如果版本里是赠送或定点给铁哑铃，通常是最省时间的准神之一。"
+  },
+  "375": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过铁哑铃系起步培养",
+    "obtainRequirements": "多见于后期赠送、定点遭遇或高阶隐藏区域",
+    "obtainMethod": "铁哑铃 Lv.20 进化为金属怪；继续练到 Lv.45 可完成最终进化。",
+    "obtainNotes": "金属怪阶段就能承担中期主力位。"
+  },
+  "376": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过铁哑铃系起步培养",
+    "obtainRequirements": "多见于后期赠送、定点遭遇或高阶隐藏区域",
+    "obtainMethod": "巨金怪通常通过铁哑铃路线获得。先把铁哑铃养到 Lv.45，成型速度快于部分需要更高等级的准神。",
+    "obtainNotes": "如果已经拿到铁哑铃，不建议放仓库，尽早开练收益很高。"
+  },
+  "377": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "111号道路最南端的沙漠遗迹",
+    "obtainRequirements": "二周目先激活 134 号道路海底遗迹",
+    "obtainMethod": "先从暮水镇去 134 号道路下潜，进入布告石室，用挖洞并按吼鲸王首位、古空棘鱼队尾的条件激活遗迹；之后去 111 号道路沙漠遗迹，读碑文后左两步下两步，用碎岩开门，进入抓 40 级岩神柱。",
+    "obtainNotes": "三神柱与神柱王共用一套前置。"
+  },
+  "378": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "105号水路西北方的小岛横穴",
+    "obtainRequirements": "二周目先激活 134 号道路海底遗迹",
+    "obtainMethod": "从武斗镇沿 105 号水路向上冲浪，进入小岛横穴，沿墙顺时针走一圈让隐藏门出现，进去即可遇到 40 级冰神柱。",
+    "obtainNotes": "这一只是三神柱里路线最直观的一只。"
+  },
+  "379": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "120号道路的古代遗迹",
+    "obtainRequirements": "二周目先激活 134 号道路海底遗迹",
+    "obtainMethod": "飞到茵郁市后沿 120 号道路向右走到古代遗迹，读完碑文后在房间中央使用闪光术开门，进入抓 40 级钢神柱。",
+    "obtainNotes": "闪光术是这扇门的关键条件。"
+  },
+  "380": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "南方小岛 / 全地图随机遭遇",
+    "obtainRequirements": "二周目开始时与妈妈对话决定颜色；之后在水静市灯塔附近水手处拿船票去南方小岛",
+    "obtainMethod": "二周目开头跟妈妈对话时，选中的那只会在全地图随机遇到；没选中的那只可在水静市附近拿船票后坐船前往南方小岛，在岛深处触摸装置捕捉。",
+    "obtainNotes": "这条规则对拉帝亚斯和拉帝欧斯都适用。"
+  },
+  "381": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "南方小岛 / 全地图随机遭遇",
+    "obtainRequirements": "二周目开始时与妈妈对话决定颜色；之后在水静市灯塔附近水手处拿船票去南方小岛",
+    "obtainMethod": "规则同拉帝亚斯：妈妈对话选中的那只全图随机，没选中的那只在南方小岛定点出现。",
+    "obtainNotes": "页面里建议先记住自己选的颜色，避免抓错目标。"
+  },
+  "382": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "105号水路下潜后的海之窟",
+    "obtainRequirements": "二周目，在茵郁市左侧天气研究所二楼听研究员提到 105 号道路暴雨",
+    "obtainMethod": "二周目去天气研究所找研究员，他提示 105 号道路有异常降雨；前往 105 号水路，在深色水面处潜水，进入水下洞穴后上浮到海之窟，即可遇到 70 级盖欧卡。",
+    "obtainNotes": "要先拿到潜水能力。"
+  },
+  "383": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "116号道路异常干旱后出现的洞穴",
+    "obtainRequirements": "二周目，在天气研究所接到 116 号道路异常干旱提示",
+    "obtainMethod": "再次去天气研究所找同一位研究员，他会说 116 号道路最近异常干旱；前往 116 号道路，找到新出现的洞穴并进入，即可遇到 70 级固拉多。",
+    "obtainNotes": "盖欧卡与固拉多是分两次向天气研究所接情报。"
+  },
+  "384": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "天空之柱、高空裂缝或龙系最终定点场景",
+    "obtainRequirements": "通常要处理完盖欧卡与固拉多线，并完成天空之柱或类似高阶路线",
+    "obtainMethod": "烈空坐一般是天气三神链的高阶终点。先完成海陆双神剧情，再登顶天空之柱或进入高空裂缝，看到本体前务必存档。",
+    "obtainNotes": "如果你只想抓一只高强度一级神，烈空坐通常是优先级最高的之一。"
+  },
+  "385": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "绿岭市的白色岩石",
+    "obtainRequirements": "对战开拓区拿满 7 个银象徽，与亚希达对话获得许愿星",
+    "obtainMethod": "先在对战开拓区收齐 7 个银象徽，和亚希达对话拿到许愿星，再去绿岭市调查白色岩石，即可触发基拉祈事件。",
+    "obtainNotes": "和梦幻不同，它要求的是银象徽而不是金象徽。"
+  },
+  "386": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "诞生之岛",
+    "obtainRequirements": "二周目；去绿岭市宇宙中心二楼和研究员对话获得诞生之岛船票",
+    "obtainMethod": "从水静市左下方港口坐船前往诞生之岛。上岛后靠最短路径不断触碰黑色三角，让它逐步变红，直到完全正红时代欧奇希斯出现，等级 50。",
+    "obtainNotes": "攻略强调必须尽量走最短路径去碰三角。"
+  },
+  "443": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过圆陆鲨系起步培养",
+    "obtainRequirements": "通常要进入沙地、洞穴深层或后期开放的隐藏地带",
+    "obtainMethod": "先抓圆陆鲨，Lv.24 进化为尖牙陆鲨，Lv.48 进化为烈咬陆鲨。练级曲线较顺，抓到后可直接列入主力。",
+    "obtainNotes": "圆陆鲨线对推进和后期定点战都很实用。"
+  },
+  "444": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过圆陆鲨系起步培养",
+    "obtainRequirements": "通常要进入沙地、洞穴深层或后期开放的隐藏地带",
+    "obtainMethod": "圆陆鲨 Lv.24 进化为尖牙陆鲨；继续到 Lv.48 可完成最终进化。",
+    "obtainNotes": "尖牙陆鲨阶段强度已经很高，适合边推主线边养。"
+  },
+  "445": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过圆陆鲨系起步培养",
+    "obtainRequirements": "通常要进入沙地、洞穴深层或后期开放的隐藏地带",
+    "obtainMethod": "烈咬陆鲨一般通过圆陆鲨路线获得。只要先拿到圆陆鲨，成长链短、成型快，练到 Lv.48 即可完成进化。",
+    "obtainNotes": "如果想要最快形成准神战力，这条线通常是优先级最高的之一。"
+  },
+  "480": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "后期湖泊、知识之洞或三圣菇定点场景",
+    "obtainRequirements": "通常需开启神奥传说支线",
+    "obtainMethod": "由克希一般在神奥三圣菇链里出现。先开对应湖泊支线，再进单独洞室触发定点战。",
+    "obtainNotes": "三圣菇多数是分图定点，不是随机游走。"
+  },
+  "481": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "后期湖泊、情感之洞或三圣菇定点场景",
+    "obtainRequirements": "通常需开启神奥传说支线",
+    "obtainMethod": "艾姆利多常与另外两只三圣菇同属一条事件链。按支线顺序逐湖排查，遇到本体前先存档。",
+    "obtainNotes": "若存在额外追踪环节，建议先与对应 NPC 对话完。"
+  },
+  "482": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "后期湖泊、意志之洞或三圣菇定点场景",
+    "obtainRequirements": "通常需开启神奥传说支线",
+    "obtainMethod": "亚克诺姆一般也是单房间定点。完成湖泊支线开门条件后进入洞室，削血控场再捕捉。",
+    "obtainNotes": "这一组通常是后续时空双神的前置之一。"
+  },
+  "483": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "寝龙镇源初之山顶部的静止之刻",
+    "obtainRequirements": "三周目",
+    "obtainMethod": "三周目进入寝龙镇，前往源初之山顶部，在静止之刻触发帝牙卢卡战斗。",
+    "obtainNotes": "4399 对应名称写作“迪亚鲁卡”。"
+  },
+  "484": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "寝龙镇源初之山顶部的断空瀑布",
+    "obtainRequirements": "三周目",
+    "obtainMethod": "三周目进入寝龙镇源初之山，去顶部的断空瀑布区域即可触发帕路奇亚战斗。",
+    "obtainNotes": "4399 对应名称写作“帕鲁奇亚”。"
+  },
+  "485": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "火山深层、熔岩洞窟或神奥火系隐藏点",
+    "obtainRequirements": "通常需开启神奥后期支线并打通后期火山场景",
+    "obtainMethod": "席多蓝恩通常藏在高温洞窟或火山深层。通关后清理火山和神奥延伸支线，在明显的火系终端区域定点开战。",
+    "obtainNotes": "建议带地面/水系抗压，但抓之前记得控血。"
+  },
+  "486": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "134号道路下潜后的海底遗迹",
+    "obtainRequirements": "先抓齐雷吉洛克、雷吉艾斯、雷吉斯奇鲁",
+    "obtainMethod": "同时携带三神柱，回到暮水镇外 134 号道路下潜进入的海底遗迹，此时即可抓 70 级神柱王。",
+    "obtainNotes": "前置不满足时遗迹里只能看到它，不能抓。"
+  },
+  "487": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "反转世界尽头",
+    "obtainRequirements": "三周目；先抓超梦，再从送神火山塔顶白色墓碑进入反转世界；还要打过月魇镇恶系道馆并抓到盖诺赛克特",
+    "obtainMethod": "三周目先抓超梦，去送神火山塔内顶楼触碰白色墓碑进入反转世界；推进到轮回镇，打败前研究员并抓到盖诺赛克特后继续前进，满足月魇镇恶系道馆条件后在反转世界尽头遇到 70 级骑拉帝纳。",
+    "obtainNotes": "这是反转世界链的后半段终点。"
+  },
+  "488": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "梦源镇右下角房子睡觉后到达的新月岛",
+    "obtainRequirements": "三周目",
+    "obtainMethod": "三周目在梦源镇右下角的房子里上床睡觉，会被传送到新月岛，在岛上遇到 50 级克雷色利亚；抓完后继续往前走可返回梦源镇。",
+    "obtainNotes": "9game 文中写作“克雷赛里斯”。"
+  },
+  "489": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "海之神殿、海边支线或玛纳霏相关孵化事件",
+    "obtainRequirements": "通常需通关并完成海洋系幻兽前置",
+    "obtainMethod": "霏欧纳通常不会单独作为复杂定点，更多与玛纳霏或海之神殿事件绑定。优先做海洋幻兽支线，再按事件奖励或后续遭遇获得。",
+    "obtainNotes": "若版本采用蛋或派生方式，先拿玛纳霏相关前置更稳。"
+  },
+  "490": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "光辉之海潜水后的深海之殿",
+    "obtainRequirements": "三周目",
+    "obtainMethod": "三周目前往光辉之海，在指定海域下潜，进入深海之殿即可触发玛纳霏事件。",
+    "obtainNotes": "4399 使用的译名是“玛娜菲”。"
+  },
+  "491": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "月魇镇左上角房子睡觉后到达的满月岛",
+    "obtainRequirements": "三周目，先能通过水晶前往月魇镇",
+    "obtainMethod": "三周目进入月魇镇后，去左上角平房上床睡觉，会进入满月岛，在岛上遇到 50 级达克莱伊。",
+    "obtainNotes": "与克雷色利亚一样，都是“睡觉传送型”神兽。"
+  },
+  "492": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "二周目缤纷之路北面的花之海",
+    "obtainRequirements": "先抓到骑拉帝纳；在轮回镇青年处拿冥界之花，再与绿荫镇右下角女子对话拿感恩之花",
+    "obtainMethod": "抓到骑拉帝纳后，去轮回镇找青年拿冥界之花，再回现实世界找绿荫镇右下角女子换到感恩之花，最后去二周目缤纷之路北面的花之海抓谢米。",
+    "obtainNotes": "这是明显的多段道具触发链。"
+  },
+  "493": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "源初之山顶部的创世神殿",
+    "obtainRequirements": "抓到帝牙卢卡、帕路奇亚、骑拉帝纳；魅影摩天楼全部地区通过；击败艾沃利拿到天界之笛；身上不能带大师球",
+    "obtainMethod": "完成时空三神与魅影摩天楼全通关后，击败艾沃利获得天界之笛，再去源初之山顶部的创世神殿触发阿尔宙斯战斗。",
+    "obtainNotes": "4399 特别注明身上不得带大师球。"
+  },
+  "494": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "梦世界红莲洞穴里的自由庭院",
+    "obtainRequirements": "三周目；完成梦世界八个道馆、四天王和冠军挑战",
+    "obtainMethod": "从梦源镇往下进入红莲洞穴，满足梦世界八馆与联盟通关条件后，图中会新开洞口，进入自由庭院即可抓 30 级比克提尼。",
+    "obtainNotes": "9game 文里写作“比克提你(维库提尼)”。"
+  },
+  "633": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过独头龙系起步培养",
+    "obtainRequirements": "一般要进入冠军之路级别的后期洞穴或版本额外区域",
+    "obtainMethod": "先抓独头龙，Lv.50 进化为双头龙，再到 Lv.64 进化为三头龙。等级需求高，建议后期再集中培养。",
+    "obtainNotes": "这是后期型准神，成型慢，但最终输出很高。"
+  },
+  "634": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过独头龙系起步培养",
+    "obtainRequirements": "一般要进入冠军之路级别的后期洞穴或版本额外区域",
+    "obtainMethod": "独头龙 Lv.50 进化为双头龙；继续练到 Lv.64 可完成最终进化。",
+    "obtainNotes": "双头龙阶段就已经能打，但最终爆发要等 Lv.64。"
+  },
+  "635": {
+    "category": "pseudo_legendary",
+    "obtainable": true,
+    "obtainLocation": "通过独头龙系起步培养",
+    "obtainRequirements": "一般要进入冠军之路级别的后期洞穴或版本额外区域",
+    "obtainMethod": "三头龙通常通过独头龙系长线培养获得。先抓独头龙，再一路练到 Lv.64 完成最终进化。",
+    "obtainNotes": "等级门槛最高，建议放在通关后或后期练级点集中完成。"
+  },
+  "638": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "已查到的 5.0EX 攻略源暂未明确写出",
+    "obtainRequirements": "需继续核对 5.0EX 专门攻略",
+    "obtainMethod": "当前已抓到的 5.0EX 攻略页没有给出勾帕路翁的明确地图名，先保留分类，避免写错版本点位。",
+    "obtainNotes": "这只我还需要继续查证后再改成精确坐标版。"
+  },
+  "639": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "已查到的 5.0EX 攻略源暂未明确写出",
+    "obtainRequirements": "需继续核对 5.0EX 专门攻略",
+    "obtainMethod": "当前已抓到的 5.0EX 攻略页没有给出代拉基翁的明确地图名，先不硬写。",
+    "obtainNotes": "后续查到可信来源后再替换。"
+  },
+  "640": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "已查到的 5.0EX 攻略源暂未明确写出",
+    "obtainRequirements": "需继续核对 5.0EX 专门攻略",
+    "obtainMethod": "当前已抓到的 5.0EX 攻略页没有给出毕力吉翁的明确地图名，先不编造位置。",
+    "obtainNotes": "后续查到可信来源后再替换。"
+  },
+  "641": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "高空云层、暴风路线或合众天气神支线场景",
+    "obtainRequirements": "通常需通关并开启天气神或高空系支线",
+    "obtainMethod": "龙卷云一般是后期高空定点神兽。完成合众高阶支线后去高空或天气异常地图找它，战前先存档。",
+    "obtainNotes": "若同组天气神还没开，先排查天气事件。"
+  },
+  "642": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "雷暴云层、高空路线或合众天气神支线场景",
+    "obtainRequirements": "通常需通关并开启天气神或高空系支线",
+    "obtainMethod": "雷电云多半与龙卷云同链，但位于不同的天气场景。先开天气神支线，再去雷暴型高空图寻找定点战。",
+    "obtainNotes": "建议带地面系或厚特防前排，减少翻车风险。"
+  },
+  "643": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "梦世界幻龙之塔左侧顶层的现实之间",
+    "obtainRequirements": "三周目；二周目完成后在梦之实验室拿到白昼之石和黑夜之石；去沉默地下街调查神秘文字",
+    "obtainMethod": "调查沉默地下街的神秘文字后传送到幻龙之塔。走左侧楼梯一路到顶，白昼之石反应后即可抓 70 级莱希拉姆。",
+    "obtainNotes": "4399 写作“烈希拉姆”，9game 写作“雷西拉姆”。"
+  },
+  "644": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "梦世界幻龙之塔右侧顶层的理想之间",
+    "obtainRequirements": "三周目；二周目完成后在梦之实验室拿到白昼之石和黑夜之石；去沉默地下街调查神秘文字",
+    "obtainMethod": "调查沉默地下街神秘文字后进入幻龙之塔，走右侧楼梯一路到顶，黑夜之石反应后即可抓 70 级捷克罗姆。",
+    "obtainNotes": "抓完双龙后，触摸原传送石可回到沉默地下街。"
+  },
+  "645": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "已查到的 5.0EX 攻略源暂未明确写出",
+    "obtainRequirements": "需继续核对 5.0EX 专门攻略",
+    "obtainMethod": "当前找到的 5.0EX 神兽攻略没有给出土地云明确点位，先不误写。",
+    "obtainNotes": "后续补证据后再替换。"
+  },
+  "646": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "永冻之窟深处的调和之间 / 浅滩洞穴深处的调和之间",
+    "obtainRequirements": "三周目；先抓莱希拉姆和捷克罗姆，并与阿库罗马交谈",
+    "obtainMethod": "当前 5.0EX 攻略里给的是酋雷姆合体形态：满足双龙前置后，白色酋雷姆在永冻之窟深处的调和之间，黑色酋雷姆在浅滩洞穴深处的调和之间。",
+    "obtainNotes": "4399 明确写普通酋雷姆在 5.0 被删除。"
+  },
+  "647": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "寒瀑镇上方攀瀑后的顶端 / 谅解之路右侧清澈溪流顶部",
+    "obtainRequirements": "三周目",
+    "obtainMethod": "攻略源有两种写法：一篇写从寒瀑镇桥上向上冲浪再攀瀑，到顶遇到 30 级凯路迪欧；另一篇写在三周目谅解之路右边的清澈溪流顶部。",
+    "obtainNotes": "两篇来源对具体入口描述不一致，页面里可优先按寒瀑镇路线尝试。"
+  },
+  "648": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "当前已查到的 5.0EX 攻略源未写明",
+    "obtainRequirements": "需继续核对专门的 5.0EX 幻兽攻略",
+    "obtainMethod": "目前抓到的 5.0EX 全神兽攻略没有列出美洛耶塔的明确地图名，所以先不填假位置。",
+    "obtainNotes": "这只是我下一轮需要继续补证据的条目。"
+  },
+  "649": {
+    "category": "legendary",
+    "obtainable": true,
+    "obtainLocation": "反转世界的轮回镇前方断罪之间",
+    "obtainRequirements": "三周目，完成前述神兽事件后可进入轮回镇；先进入反转世界并打败帮助过你抓超梦的前研究员",
+    "obtainMethod": "在梦世界后期进入轮回镇；若想直接进反转世界，可在现实世界送神火山塔顶触碰特殊墓碑。沿路走到轮回镇后，继续前进并击败前研究员，之后即可抓他身后的 50 级盖诺赛克特。",
+    "obtainNotes": "抓完盖诺赛克特后，反转世界剧情还会继续推进到骑拉帝纳。"
+  }
+}
